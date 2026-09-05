@@ -1,0 +1,155 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import styles from "@/components/home/SocialFooter.module.css";
+
+const INSTAGRAM_URL =
+  "https://www.instagram.com/nyotasprings?igsi=MXIwMXEzamxkOGZyMw%3D%3D";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61590091120423";
+const TIKTOK_URL =
+  "https://www.tiktok.com/@nyotaspringscampmara?_r=1&_t=ZS-99RfZPffxFR";
+
+function InstagramIcon() {
+  return (
+    <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg className={styles.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13.5 21v-8h2.8l.5-3.2h-3.3V7.7c0-.9.3-1.6 1.7-1.6H17V3.2c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.4v2.4H7.5V13h2.8v8h3.2Z" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg className={styles.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14.2 3c.5 2.6 2 4.1 4.8 4.3v3.1c-1.8.1-3.4-.5-4.8-1.5v6.2a5.9 5.9 0 1 1-5.1-5.8v3.2a2.8 2.8 0 1 0 2 2.7V3h3.1Z" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg className={styles.contactIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7.4 3.8 4.5 6.1c-.7.6-.9 1.6-.5 2.5 2.4 5.6 5.8 9 11.4 11.4.9.4 1.9.2 2.5-.5l2.3-2.9-4.4-3-2 2c-2.5-1.2-4.2-2.9-5.4-5.4l2-2-3-4.4Z" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg className={styles.contactIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg className={styles.contactIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 21s6-5.5 6-11a6 6 0 1 0-12 0c0 5.5 6 11 6 11Z" />
+      <circle cx="12" cy="10" r="2" />
+    </svg>
+  );
+}
+
+export default function SiteFooter() {
+  const pathname = usePathname();
+
+  // The homepage already renders its Instagram + footer composition as one
+  // connected section. All other routes receive this shared site footer here.
+  if (pathname === "/") return null;
+
+  return (
+    <footer className={`${styles.footer} ${styles.shell}`}>
+      <div className={styles.footerGrid}>
+        <div className={styles.brandColumn}>
+          <Link href="/" className={styles.logoLink} aria-label="Nyota Springs home">
+            <img
+              className={styles.logo}
+              src="/brand/nyota-logo-cream.png"
+              alt="Nyota Springs Maasai Mara"
+            />
+          </Link>
+
+          <p className={styles.brandCopy}>
+            A small camp with a large soul in the heart of the Maasai Mara. Quiet,
+            considered, and open to the landscape.
+          </p>
+
+          <div className={styles.socialButtons} aria-label="Nyota Springs social media">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram">
+              <InstagramIcon />
+            </a>
+            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook">
+              <FacebookIcon />
+            </a>
+            <a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="TikTok">
+              <TikTokIcon />
+            </a>
+          </div>
+        </div>
+
+        <nav className={styles.footerColumn} aria-label="Discover Nyota Springs">
+          <h3>Discover</h3>
+          <span className={styles.headingRule} aria-hidden="true" />
+          <Link href="/the-camp">The Camp</Link>
+          <Link href="/accommodation">Accommodation</Link>
+          <Link href="/experiences">Experiences</Link>
+          <Link href="/conservation">Conservation</Link>
+          <Link href="/gallery">Gallery</Link>
+        </nav>
+
+        <nav className={styles.footerColumn} aria-label="Plan your stay">
+          <h3>Plan</h3>
+          <span className={styles.headingRule} aria-hidden="true" />
+          <Link href="/plan-your-stay">Reserve a Stay</Link>
+          <Link href="/rates-packages">Rates &amp; Packages</Link>
+          <Link href="/plan-your-stay#getting-here">Getting Here</Link>
+          <Link href="/plan-your-stay#faqs">FAQs</Link>
+          <Link href="/journal">Journal</Link>
+        </nav>
+
+        <div className={styles.footerColumn}>
+          <h3>Contact</h3>
+          <span className={styles.headingRule} aria-hidden="true" />
+
+          <a className={styles.contactItem} href="tel:+254726622483">
+            <span className={styles.contactIconWrap}><PhoneIcon /></span>
+            <span><small>Reservations</small>+254 726 622 483</span>
+          </a>
+
+          <a className={styles.contactItem} href="mailto:reservations@nyotasprings.com">
+            <span className={styles.contactIconWrap}><MailIcon /></span>
+            <span><small>Email us</small>reservations@nyotasprings.com</span>
+          </a>
+
+          <div className={styles.contactItem}>
+            <span className={styles.contactIconWrap}><PinIcon /></span>
+            <span><small>Our location</small>Siana · Maasai Mara, Kenya</span>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.footerBottom}>
+        <p>© 2026 Nyota Springs. All rights reserved.</p>
+        <div>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
+          <span aria-hidden="true">|</span>
+          <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">Facebook</a>
+          <span aria-hidden="true">|</span>
+          <a href={TIKTOK_URL} target="_blank" rel="noreferrer">TikTok</a>
+        </div>
+      </div>
+    </footer>
+  );
+}

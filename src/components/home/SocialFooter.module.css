@@ -1,0 +1,421 @@
+.shell {
+  --footer-bg: #181918;
+  --footer-bg-soft: #1c1d1c;
+  --footer-text: #f3efe6;
+  --footer-muted: #b8b1a8;
+  --footer-border: rgba(243, 239, 230, 0.12);
+  --footer-rust: #c4614a;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.instagram {
+  overflow: hidden;
+  padding: clamp(6.5rem, 9vw, 9rem) 0 clamp(5rem, 7vw, 7rem);
+}
+
+.instagramHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 1.5rem;
+  text-align: center;
+}
+
+.ornament {
+  width: 132px;
+  height: auto;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--footer-rust);
+  stroke-width: 1.1;
+}
+
+.ornamentFill {
+  fill: var(--footer-rust);
+  stroke: none;
+}
+
+.instagramHeading p {
+  margin: 0 0 0.65rem;
+  color: var(--footer-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.instagramHeading h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(3.1rem, 5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.instagramHeading > a {
+  margin-top: 1.25rem;
+  color: var(--footer-text);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.instagramHeading > a:hover {
+  color: var(--footer-rust);
+}
+
+.instagramRail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  width: min(1180px, calc(100% - 7rem));
+  margin: clamp(4.5rem, 7vw, 7.5rem) auto 0;
+}
+
+.instagramCard {
+  position: relative;
+  z-index: calc(10 - var(--social-index));
+  display: block;
+  aspect-ratio: 0.84;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid rgba(248, 245, 240, 0.92);
+  border-radius: 18px;
+  background: #2a2a28;
+  transform: rotate(var(--social-rotation)) scale(1.05);
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    z-index 0ms linear 220ms;
+}
+
+.instagramCard + .instagramCard {
+  margin-left: -8%;
+}
+
+.instagramImage {
+  position: absolute;
+  inset: -4%;
+  background-image: var(--social-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.instagramOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 20, 19, 0.08);
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    background-color 300ms ease;
+}
+
+.instagramOverlayIcon {
+  width: 42px;
+  height: 42px;
+  stroke: #fff;
+  stroke-width: 1.45;
+}
+
+.iconFill {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .instagramCard:hover {
+    z-index: 20;
+    transform: rotate(0deg) translateY(-12px) scale(1.08);
+    transition-delay: 0ms;
+  }
+
+  .instagramCard:hover .instagramImage {
+    transform: scale(1.055);
+  }
+
+  .instagramCard:hover .instagramOverlay {
+    background: rgba(20, 20, 19, 0.28);
+    opacity: 1;
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--footer-border);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.82fr 0.82fr 1.05fr;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  width: min(1180px, calc(100% - 6rem));
+  margin: 0 auto;
+  padding: clamp(4.75rem, 7vw, 7rem) 0 clamp(5rem, 7vw, 7rem);
+}
+
+.logoLink {
+  display: inline-flex;
+  width: min(260px, 100%);
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brandCopy {
+  max-width: 330px;
+  margin: 1.75rem 0 0;
+  color: var(--footer-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.socialButtons {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+
+.socialButtons a {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--footer-rust);
+  color: #fff;
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.socialButtons a:hover {
+  background: #d16b50;
+  transform: translateY(-2px);
+}
+
+.socialIcon {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.footerColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footerColumn h3 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.42rem;
+  font-weight: 400;
+}
+
+.headingRule {
+  width: 48px;
+  margin: 0.65rem 0 1.55rem;
+  border-top: 2px dashed rgba(243, 239, 230, 0.78);
+}
+
+.footerColumn > a:not(.contactItem) {
+  margin-bottom: 1.1rem;
+  color: var(--footer-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.footerColumn > a:not(.contactItem):hover {
+  color: var(--footer-text);
+  transform: translateX(3px);
+}
+
+.contactItem {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.45rem;
+  color: var(--footer-text);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  text-decoration: none;
+}
+
+.contactItem small {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: var(--footer-muted);
+  font-size: 0.74rem;
+}
+
+.contactIconWrap {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 5px;
+  background: #f5f2ed;
+}
+
+.contactIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--footer-rust);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: min(1180px, calc(100% - 6rem));
+  margin: 0 auto;
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--footer-border);
+  color: var(--footer-muted);
+  font-size: 0.8rem;
+}
+
+.footerBottom p {
+  margin: 0;
+}
+
+.footerBottom div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.footerBottom a {
+  color: var(--footer-muted);
+  text-decoration: none;
+}
+
+.footerBottom a:hover {
+  color: var(--footer-text);
+}
+
+@media (max-width: 1050px) {
+  .instagramRail {
+    width: min(920px, calc(100% - 3rem));
+  }
+
+  .footerGrid {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    width: min(920px, calc(100% - 3rem));
+  }
+
+  .brandColumn {
+    grid-column: 1 / -1;
+    padding-bottom: 1rem;
+  }
+
+  .footerBottom {
+    width: min(920px, calc(100% - 3rem));
+  }
+}
+
+@media (max-width: 760px) {
+  .instagram {
+    padding-top: 5rem;
+  }
+
+  .instagramRail {
+    grid-template-columns: repeat(5, 190px);
+    justify-content: start;
+    width: 100%;
+    overflow-x: auto;
+    padding: 2rem 2rem 2.5rem;
+    margin-top: 2.5rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .instagramRail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .instagramCard {
+    scroll-snap-align: center;
+    transform: rotate(var(--social-rotation));
+  }
+
+  .instagramCard + .instagramCard {
+    margin-left: -20px;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 2rem;
+    width: calc(100% - 2.5rem);
+    padding-top: 4rem;
+  }
+
+  .brandColumn {
+    grid-column: 1 / -1;
+  }
+
+  .footerBottom {
+    align-items: flex-start;
+    flex-direction: column;
+    width: calc(100% - 2.5rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .instagramHeading h2 {
+    font-size: clamp(2.8rem, 14vw, 4rem);
+  }
+
+  .instagramRail {
+    grid-template-columns: repeat(5, 165px);
+    padding-inline: 1.3rem;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .brandColumn {
+    grid-column: auto;
+  }
+
+  .footerColumn h3 {
+    font-size: 1.6rem;
+  }
+
+  .contactItem {
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instagramCard,
+  .instagramImage,
+  .socialButtons a,
+  .footerColumn > a {
+    transition: none;
+  }
+}

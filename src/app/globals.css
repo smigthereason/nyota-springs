@@ -1678,3 +1678,104 @@ a {
     transition: none;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Functional date controls in the shared booking panel                       */
+/* -------------------------------------------------------------------------- */
+
+.hero-booking__date {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 0.78rem;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.hero-booking__date::-webkit-calendar-picker-indicator {
+  opacity: 0.88;
+  cursor: pointer;
+}
+
+.hero-booking__date:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.hero-booking__action button {
+  width: 100%;
+  min-height: 2.85rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--nyota-rust);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.hero-booking__action button:hover {
+  background: #b74f30;
+  transform: translateY(-1px);
+}
+
+.hero-booking__action button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .hero-booking {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: auto;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 0.8rem;
+    background: rgba(49, 47, 43, 0.68);
+    box-shadow: 0 1.2rem 2.8rem rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+  }
+
+  .hero-booking__field {
+    display: flex !important;
+    min-width: 0;
+    padding: 0.95rem 1rem;
+  }
+
+  .hero-booking__field:nth-of-type(2)::after {
+    display: none;
+  }
+
+  .hero-booking__label {
+    margin-bottom: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .hero-booking__date {
+    font-size: 0.72rem;
+  }
+
+  .hero-booking__counter-block {
+    display: none !important;
+  }
+
+  .hero-booking__action {
+    grid-column: 1 / -1;
+    padding: 0.7rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .hero-booking__action button {
+    min-height: 3.15rem;
+  }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import Header from "@/components/layout/Header";
+import SiteFooter from "@/components/layout/SiteFooter";
 import "./globals.css";
 
 const displayFont = Cormorant_Garamond({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className={`${displayFont.variable} ${sansFont.variable}`}>
         <Header />
         <main>{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

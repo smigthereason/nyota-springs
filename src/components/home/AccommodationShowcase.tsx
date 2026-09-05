@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import PeekWindow from "./PeekWindow";
 
 const fallbackStayImage =
   "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
@@ -244,18 +245,39 @@ export default function AccommodationShowcase() {
       </div>
 
       <div className="stay-peek-grid" aria-label="Explore Nyota Springs stays">
-        {peekCards.map((card, index) => {
-          const style = {
-            "--peek-image": `url("${card.image}")`,
-            "--peek-position": card.position,
+        {peekCards.map((card) => {
+          const cardStyle = {
+            position: "relative",
+            overflow: "hidden",
           } as CSSProperties;
 
           return (
-            <Link className="stay-peek" href={card.href} style={style} key={card.title}>
+            <Link
+              className="stay-peek"
+              href={card.href}
+              style={cardStyle}
+              key={card.title}
+            >
+              <PeekWindow
+                className="stay-peek__parallax"
+                image={card.image}
+                label={`${card.title} at Nyota Springs`}
+                speed={0.5}
+                overscan={1.65}
+                position={card.position}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                }}
+              />
               <span className="stay-peek__shade" aria-hidden="true" />
               <span className="stay-peek__copy">
                 <strong>{card.title}</strong>
-                <span>{card.meta} <i aria-hidden="true">→</i></span>
+                <span>
+                  {card.meta} <i aria-hidden="true">→</i>
+                </span>
               </span>
             </Link>
           );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import PeekWindow from "./PeekWindow";
 
 const fallbackAboutImage =
   "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
@@ -148,17 +149,15 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div
+          <PeekWindow
             className="about-metroluxe__window about-metroluxe__window--soft"
-            role="img"
-            aria-label="A glimpse of Nyota Springs"
-            style={{ backgroundImage: `url("${softWindowImage}")` }}
+            image={softWindowImage}
+            label="A glimpse of Nyota Springs"
           />
-          <div
+          <PeekWindow
             className="about-metroluxe__window about-metroluxe__window--arch"
-            role="img"
-            aria-label="A second glimpse of Nyota Springs"
-            style={{ backgroundImage: `url("${archWindowImage}")` }}
+            image={archWindowImage}
+            label="A second glimpse of Nyota Springs"
           />
 
           <div className="about-metroluxe__more-wrap">
