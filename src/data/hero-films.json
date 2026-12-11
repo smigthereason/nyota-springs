@@ -1,0 +1,38 @@
+{
+  "home": {
+    "video": "/media-delivery/videos/main-area-preview-v1.mp4",
+    "poster": "/media-posters/main-area.webp"
+  },
+  "camp": {
+    "video": "/media-delivery/videos/outside-tent-preview-v1.mp4",
+    "poster": "/media-posters/outside-lunch.webp"
+  },
+  "accommodation": {
+    "video": "/media-delivery/videos/executive-tent-preview-v1.mp4",
+    "poster": "/media-posters/executive-room.webp"
+  },
+  "experiences": {
+    "video": "/media-delivery/videos/safari-walk-preview-v1.mp4",
+    "poster": "/media-posters/bush-breakfast.webp"
+  },
+  "conservation": {
+    "video": "/media-delivery/videos/safari-walk-preview-v1.mp4",
+    "poster": "/media-posters/bush-breakfast.webp"
+  },
+  "rates": {
+    "video": "/media-delivery/videos/family-tent-1-preview-v1.mp4",
+    "poster": "/media-posters/family-tent-one.webp"
+  },
+  "journal": {
+    "video": "/media-delivery/videos/bush-breakfast-preview-v1.mp4",
+    "poster": "/media-posters/bush-breakfast.webp"
+  },
+  "gallery": {
+    "video": "/media-delivery/videos/main-area-preview-v1.mp4",
+    "poster": "/media-posters/main-area.webp"
+  },
+  "plan": {
+    "video": "/media-delivery/videos/bridge-preview-v1.mp4",
+    "poster": "/media-posters/main-area.webp"
+  }
+}

@@ -96,85 +96,112 @@
   margin-inline: auto;
 }
 
+/* Camp introduction: independent of the accepted homepage and later camp sections. */
 .introSection {
   position: relative;
   background: #fbfaf8;
-  color: #1b1a18;
-  padding: clamp(7rem, 10vw, 10rem) 0 clamp(8rem, 11vw, 11rem);
+  color: #302820;
+  padding: clamp(4rem, 6vw, 6rem) 0 clamp(4.5rem, 7vw, 7rem);
 }
 
-.introGrid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2rem;
-  align-items: start;
-}
-
-.introAside {
-  grid-column: 1 / span 3;
+.landIntro {
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .sectionOrnament {
-  width: 9rem;
+  display: block;
+  width: clamp(6rem, 9vw, 8rem);
   height: auto;
-  margin-bottom: clamp(3.5rem, 6vw, 6rem);
+  margin: 0 auto 1.35rem;
   fill: none;
   stroke: var(--nyota-rust);
   stroke-width: 1.2;
 }
 
-.sectionOrnamentFill {
-  fill: var(--nyota-rust);
-  stroke: none;
-}
+.sectionOrnamentFill { fill: var(--nyota-rust); stroke: none; }
 
-.introAside > span {
-  display: block;
+.landIntro h2 {
+  margin: .75rem 0 0;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(5rem, 8vw, 7.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.055em;
+  font-size: clamp(3rem, 5.4vw, 5.5rem);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
 
-.introAside > p {
-  margin: 1.35rem 0 3rem;
-  color: #77716b;
-  font-size: 0.95rem;
+.landIntro h2 span { display: block; color: #685543; }
+.landLead, .landClosing {
+  max-width: 43rem;
+  margin: 1.5rem auto 0;
+  color: #625950;
+  font-size: clamp(.95rem, 1.2vw, 1.05rem);
+  line-height: 1.85;
 }
+.landClosing { margin-top: .9rem; }
 
-.introAside dl {
-  margin: 0;
+.landFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  max-width: 68rem;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  padding: 1.25rem 0;
+  background: #f1ebe1;
+  border: 1px solid #e5dbce;
+  border-radius: var(--nyota-radius, 12px);
 }
+.landFacts > div { min-width: 0; display: grid; align-content: center; gap: .55rem; padding: .65rem 1.25rem; text-align: center; }
+.landFacts > div + div { border-left: 1px solid #d9cbbb; }
+.landFacts dt { color: #79513d; font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.landFacts dd { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.45rem, 2.2vw, 2.1rem); line-height: 1.15; }
+.landFacts dd strong { font-size: 1.6em; font-weight: 500; line-height: .85; }
 
-.introAside dl div {
-  padding: 1rem 0;
-  border-top: 1px solid rgba(27, 26, 24, 0.12);
+.landPhotography {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  max-width: 68rem;
+  margin: clamp(2.25rem, 4vw, 4rem) auto 0;
 }
-
-.introAside dt {
-  margin-bottom: 0.35rem;
-  color: #928b84;
-  font-size: 0.66rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+.landPhotography figure { min-width: 0; margin: 0; }
+.landPhoto, .woodlandPhoto {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--nyota-radius, 12px);
+  overflow: hidden;
 }
+.landDetail { padding-bottom: 0; }
+.landPhotography figcaption { display: flex; flex-wrap: wrap; gap: .3rem .8rem; justify-content: space-between; margin-top: .8rem; font-size: .75rem; line-height: 1.5; color: #665d52; }
+.landPhotography figcaption span:first-child { color: #934b36; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
 
-.introAside dd {
-  margin: 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.12rem;
+@media (max-width: 820px) {
+  .landFacts > div { padding-inline: .75rem; }
+  .landFacts dd { font-size: 1.5rem; }
 }
-
-.introCopy {
-  grid-column: 5 / span 7;
-  max-width: 48rem;
+@media (max-width: 640px) {
+  .introSection { padding: 3.25rem 0 3.75rem; }
+  .landIntro h2 { font-size: clamp(2.7rem, 10.5vw, 3.65rem); }
+  .landLead, .landClosing { line-height: 1.75; }
+  .landFacts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+  .landFacts > div { padding: 1rem .65rem; }
+  .landFacts > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid #d9cbbb; }
+  .landFacts > div:nth-child(2) { border-left: 0; }
+  .landFacts dd span { display: block; }
+  .landFacts > div:first-child dd span { display: inline; }
+  .landPhotography { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .landDetail { padding-bottom: 0; }
+  .woodlandPhoto { aspect-ratio: 3 / 2; }
 }
 
 .kicker {
   color: var(--nyota-rust);
 }
 
-.introCopy h2,
 .riverCopy h2,
 .wildlifeHeading h2,
 .diningCopy h2,
@@ -190,29 +217,9 @@
   text-wrap: balance;
 }
 
-.introCopy > p:not(.kicker) {
-  max-width: 44rem;
-  margin: 1.8rem 0 0;
-  color: #6f6964;
-  font-size: 1rem;
-  line-height: 1.9;
-}
-
-.introWindows {
-  display: grid;
-  grid-template-columns: 0.95fr 0.86fr;
-  gap: clamp(2rem, 4vw, 4.5rem);
-  width: min(64rem, 86%);
-  margin: clamp(5.5rem, 8vw, 8rem) 0 0 auto;
-  align-items: end;
-}
-
-.landWindow,
-.landArch,
 .riverWindow,
 .wildlifeWide,
 .eagleWindow,
-.immersiveWindow,
 .diningWindow,
 .peopleWindow {
   position: relative;
@@ -220,18 +227,8 @@
   background: #d6d0c8;
 }
 
-.landWindow {
-  min-height: clamp(28rem, 45vw, 39rem);
-  border-radius: 1rem;
-}
-
-.landArch {
-  min-height: clamp(24rem, 38vw, 33rem);
-  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
-}
-
 .riverSection {
-  background: #1b211b;
+  background: var(--nyota-earth, #59483b);
   color: #f3efe6;
   padding: clamp(8rem, 11vw, 11rem) 0;
 }
@@ -266,8 +263,9 @@
 }
 
 .riverWindow {
-  min-height: clamp(34rem, 50vw, 46rem);
-  border-radius: 50% 50% 1rem 1rem / 24% 24% 1rem 1rem;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
 }
 
 .wildlifeSection {
@@ -291,47 +289,86 @@
 
 .wildlifeVisuals {
   display: grid;
-  grid-template-columns: 1.4fr 0.72fr 0.95fr;
-  gap: 1.5rem;
-  margin-top: clamp(4.5rem, 7vw, 7rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
+/* Keep the HD image close to its native 3:2 ratio, not heavily enlarged. */
 .wildlifeWide {
-  min-height: 34rem;
-  border-radius: 1rem;
+  width: 100%;
+  min-height: 0;
+  max-width: 72rem;
+  margin-inline: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--nyota-radius, 12px);
 }
 
 .speciesPanel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #e9e1d4;
+  border-radius: var(--nyota-radius, 12px);
+  text-align: center;
+}
+.speciesPanel > p {
+  margin: 0 0 1rem;
+  color: #79513d;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.speciesPanel ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.speciesPanel li {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  background: #fbfaf8;
+  color: #59483b;
+  padding: .6rem 1rem;
+  border-radius: var(--nyota-radius, 12px);
+  font-size: .88rem;
+}
+.speciesPanel li span { color: #91432d; }
+.residentFeature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: #fbfaf8;
+  border-radius: var(--nyota-radius, 12px);
+}
+.eagleWindow {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--nyota-radius, 12px);
+}
+.residentNote { min-width: 0; margin: 0; padding: clamp(.5rem, 2vw, 1.5rem); }
+.photoPending {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 2rem;
-  border: 1px solid rgba(27, 26, 24, 0.12);
+  gap: .5rem;
+  padding: 1rem;
+  text-align: center;
+  background: #e9e1d4;
+  color: #59483b;
 }
-
-.speciesPanel span {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid rgba(27, 26, 24, 0.1);
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.18rem;
-}
-
-.speciesPanel span:last-child {
-  border-bottom: 0;
-}
-
-.eagleWindow {
-  min-height: 34rem;
-  border-radius: 50% 50% 0.9rem 0.9rem / 22% 22% 0.9rem 0.9rem;
-}
-
-.residentNote {
-  max-width: 43rem;
-  margin: 4rem 0 0 auto;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(27, 26, 24, 0.14);
-}
+.photoPending span { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
+.photoPending p { font: 500 clamp(1.5rem, 3vw, 2.5rem)/1.1 var(--font-display), Georgia, serif; margin: 0; }
+.photoPending small { font-size: .75rem; }
 
 .residentNote > p:first-child {
   margin: 0;
@@ -356,34 +393,60 @@
 
 .immersiveSection {
   position: relative;
-  min-height: 85vh;
-  min-height: 85svh;
+  min-height: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
+  background: #171815;
   color: #fff;
   isolation: isolate;
 }
 
-.immersiveWindow,
+.sectionVideo {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .immersiveShade {
   position: absolute;
-  inset: 0;
-}
-
-.immersiveWindow {
   z-index: -2;
-}
-
-.immersiveShade {
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(20, 18, 16, 0.2), rgba(20, 18, 16, 0.52));
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(23, 24, 21, 0.05), rgba(23, 24, 21, 0.42) 58%, rgba(23, 24, 21, 0.74) 100%),
+    linear-gradient(180deg, rgba(20, 18, 16, 0.18), rgba(20, 18, 16, 0.58));
 }
 
 .immersiveCopy {
+  position: relative;
+  z-index: 1;
   width: min(calc(100% - 3rem), 66rem);
   margin-inline: auto;
+  padding: clamp(3rem, 6vw, 5rem);
   text-align: center;
+}
+
+.immersiveCopy::before,
+.immersiveCopy::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(12rem, 28vw);
+  height: 1px;
+  background: rgba(243, 239, 230, 0.48);
+  transform: translateX(-50%);
+}
+
+.immersiveCopy::before {
+  top: 0;
+}
+
+.immersiveCopy::after {
+  bottom: 0;
 }
 
 .immersiveCopy p {
@@ -426,8 +489,9 @@
 }
 
 .diningWindow {
-  min-height: clamp(33rem, 48vw, 44rem);
-  border-radius: 1rem 1rem 45% 45% / 1rem 1rem 18% 18%;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
 }
 
 .diningCopy {
@@ -454,7 +518,7 @@
 }
 
 .peopleSection {
-  background: #171817;
+  background: #695747;
   color: #f3efe6;
   padding: clamp(8rem, 11vw, 11rem) 0;
 }
@@ -468,8 +532,9 @@
 }
 
 .peopleWindow {
-  min-height: clamp(33rem, 48vw, 45rem);
-  border-radius: 50% 50% 1rem 1rem / 22% 22% 1rem 1rem;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
 }
 
 .gettingHere {
@@ -558,15 +623,43 @@
 }
 
 .journeyCta {
-  background: #202820;
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1e2a20;
   color: #f3efe6;
-  padding: clamp(7rem, 10vw, 10rem) 0;
   text-align: center;
+  isolation: isolate;
+}
+
+.journeyShade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(17, 25, 18, 0.8), rgba(17, 25, 18, 0.38) 48%, rgba(17, 25, 18, 0.72)),
+    linear-gradient(180deg, rgba(20, 25, 20, 0.12), rgba(20, 25, 20, 0.68));
+}
+
+.journeyContent {
+  position: relative;
+  z-index: 1;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.journeyContent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(243, 239, 230, 0.24);
+  pointer-events: none;
 }
 
 .journeyCta p {
   margin: 0;
-  color: #bdb3a8;
+  color: rgba(243, 239, 230, 0.78);
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -594,6 +687,7 @@
   place-items: center;
   padding: 0.85rem 1.4rem;
   border: 1px solid rgba(243, 239, 230, 0.68);
+  border-radius:var(--nyota-radius,12px);
   font-size: 0.8rem;
 }
 
@@ -611,39 +705,12 @@
     width: min(calc(100% - 3rem), 64rem);
   }
 
-  .introCopy {
-    grid-column: 4 / span 9;
-  }
-
-  .introAside {
-    grid-column: 1 / span 3;
-  }
-
-  .introWindows {
-    width: 92%;
-  }
-
   .riverGrid,
   .diningGrid,
   .peopleGrid {
     gap: 3.5rem;
   }
 
-  .wildlifeVisuals {
-    grid-template-columns: 1.2fr 0.8fr;
-  }
-
-  .eagleWindow {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .speciesPanel {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 @media (max-width: 820px) {
@@ -651,45 +718,11 @@
     padding-top: calc(var(--utility-height) + clamp(5rem, 11vh, 7rem));
   }
 
-  .introGrid,
   .wildlifeHeading,
   .riverGrid,
   .diningGrid,
   .peopleGrid {
     grid-template-columns: 1fr;
-  }
-
-  .introAside,
-  .introCopy {
-    grid-column: auto;
-  }
-
-  .introAside {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1rem 2rem;
-    align-items: end;
-  }
-
-  .sectionOrnament {
-    grid-column: 1 / -1;
-    margin-bottom: 2rem;
-  }
-
-  .introAside > p {
-    margin: 0 0 0.6rem;
-  }
-
-  .introAside dl {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .introWindows {
-    width: 100%;
-    gap: 1.2rem;
   }
 
   .riverCopy,
@@ -698,32 +731,7 @@
     max-width: none;
   }
 
-  .riverWindow,
-  .diningWindow,
-  .peopleWindow {
-    min-height: 34rem;
-  }
-
-  .wildlifeVisuals {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .wildlifeWide {
-    grid-column: 1 / -1;
-    min-height: 29rem;
-  }
-
-  .eagleWindow {
-    grid-column: 2;
-    grid-row: 2;
-    min-height: 26rem;
-  }
-
-  .speciesPanel {
-    grid-column: 1;
-    grid-row: 2;
-    display: flex;
-  }
+  .residentFeature { grid-template-columns: minmax(0, 1fr); }
 
   .travelGrid {
     grid-template-columns: 1fr;
@@ -755,7 +763,6 @@
     font-size: clamp(3.6rem, 16vw, 5rem);
   }
 
-  .introSection,
   .riverSection,
   .wildlifeSection,
   .diningSection,
@@ -764,60 +771,17 @@
     padding-block: 6rem;
   }
 
-  .introAside {
-    display: block;
-  }
-
-  .introAside > p {
-    margin: 1rem 0 2rem;
-  }
-
-  .introAside dl {
-    display: grid;
-  }
-
-  .introWindows {
-    grid-template-columns: 1fr 1fr;
-    margin-top: 4rem;
-  }
-
-  .landWindow {
-    min-height: 23rem;
-  }
-
-  .landArch {
-    min-height: 21rem;
-  }
-
-  .riverWindow,
-  .diningWindow,
-  .peopleWindow {
-    min-height: 28rem;
-  }
-
   .wildlifeVisuals {
     grid-template-columns: 1fr;
   }
 
   .wildlifeWide,
-  .eagleWindow,
-  .speciesPanel {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .wildlifeWide,
   .eagleWindow {
-    min-height: 25rem;
+    grid-column: auto;
   }
 
-  .residentNote {
-    margin-top: 3rem;
-  }
-
-  .immersiveSection {
-    min-height: 70svh;
-  }
+  .speciesPanel li { padding: .55rem .7rem; font-size: .8rem; }
+  .residentNote { margin: 0; text-align: center; }
 
   .immersiveCopy h2 {
     font-size: clamp(3.5rem, 16vw, 5rem);
@@ -833,4 +797,66 @@
   .heroMedia {
     transform: none;
   }
+}
+
+/* Camp-only landscape film treatment. The player and reservation form are unchanged elsewhere. */
+.hero { background: var(--nyota-earth, #59483b); }
+.heroFilmFrame {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(100%, 177.7778svh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 0;
+}
+.heroMedia { z-index: 0; transform: none; }
+.heroMedia video, .sectionVideo video { object-fit: contain; }
+.heroOverlay { z-index: 1; pointer-events: none; }
+.heroContent { position: relative; z-index: 2; pointer-events: none; }
+.heroFilmFrame > button { z-index: 6; }
+.riverSection, .peopleSection { padding-block: clamp(4rem, 7vw, 7rem); }
+.riverSection .kicker, .peopleSection .kicker, .peopleSection .textLink span { color: #f0b195; }
+.riverWindow, .eagleWindow, .diningWindow, .peopleWindow { border-radius: var(--nyota-radius, 12px); }
+.immersiveSection, .journeyCta { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; background: var(--nyota-earth, #59483b); }
+.storyFilmFrame {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: #59483b;
+}
+.sectionVideo { z-index: 0; }
+.storyFilmFrame > button { top: 1rem; right: clamp(.75rem, 3vw, 2rem); }
+.immersiveShade, .journeyShade { z-index: 1; pointer-events: none; }
+.immersiveCopy, .journeyContent { grid-area: 1 / 1; z-index: 2; max-width: 100%; }
+.immersiveCopy { pointer-events: none; }
+.journeyContent::before { border-radius: var(--nyota-radius, 12px); }
+@media (max-width: 900px), (orientation: portrait) {
+  /* Only inline story films are landscape frames. The hero is a full-bleed background. */
+  .hero { min-height: 100svh; padding: calc(var(--utility-height) + var(--nav-height)) 0 max(1.1rem, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .heroFilmFrame { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; }
+  .heroMedia video { object-fit: cover; object-position: center; }
+  .heroFilmFrame > button { top: calc(var(--utility-height) + var(--nav-height) + .75rem); right: var(--page-gutter); }
+  .heroOverlay { display: block; }
+  /* Keep the booking panel in flow so short screens can grow without overlapping the title. */
+  .heroContent { width: min(calc(100% - 2rem), 42rem); min-height: 0; flex: 1 0 auto; justify-content: center; padding: clamp(4rem, 10svh, 7rem) 0 clamp(1.5rem, 4svh, 3rem); }
+  .heroContent h1 { font-size: clamp(2.8rem, 11vw, 4.8rem); }
+  .heroSummary { margin-top: 1.25rem; }
+  .hero :global(.hero-booking) { position: relative; inset: auto; transform: none; width: min(calc(100% - 2rem), 46rem); margin: 0 auto; flex: none; }
+  .immersiveCopy, .journeyContent { grid-area: 2 / 1; width: min(calc(100% - 2rem), 42rem); padding: 2rem .75rem 2.5rem; }
+  .immersiveCopy h2, .journeyCta h2 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+  .immersiveCopy::before, .immersiveCopy::after, .journeyContent::before { display: none; }
+  .immersiveShade, .journeyShade { display: none; }
+  .ctaActions { margin-top: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .riverCopy, .peopleCopy, .wildlifeHeading { text-align: center; }
+  .riverCopy h2, .wildlifeHeading h2, .peopleCopy h2 { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+  .riverGrid, .peopleGrid, .wildlifeHeading { gap: 1.75rem; }
+  .wildlifeSection { padding-block: 3.75rem; }
+  .pullQuote { border-left: none; padding-left: 0; }
 }

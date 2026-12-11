@@ -81,6 +81,7 @@ export default function PeekWindow({
     };
 
     const animate = () => {
+      if (!inRange && !reducedMotion.matches) { raf = 0; isAnimating = false; return; }
       // A light lerp gives the same smooth, slightly delayed parallax feeling
       // visible in the Metroluxe reference instead of snapping on every scroll tick.
       currentShift += (targetShift - currentShift) * 0.16;
@@ -100,9 +101,10 @@ export default function PeekWindow({
     };
 
     const requestUpdate = () => {
+      if (!inRange && !reducedMotion.matches) return;
       calculateTarget();
 
-      if (!isAnimating) {
+      if (!isAnimating && Math.abs(targetShift - currentShift) >= 0.1) {
         isAnimating = true;
         raf = window.requestAnimationFrame(animate);
       }
@@ -147,8 +149,6 @@ export default function PeekWindow({
   const safeOverscan = Math.max(1, overscan);
 
   const imageStyle = {
-    backgroundImage: image ? `url("${image}")` : undefined,
-    backgroundPosition: position,
     "--peek-height": `${safeOverscan * 100}%`,
   } as CSSProperties;
 
@@ -160,12 +160,9 @@ export default function PeekWindow({
       aria-label={label}
       style={style}
     >
-      <div
-        ref={imageRef}
-        className={styles.image}
-        style={imageStyle}
-        aria-hidden="true"
-      />
+      <div ref={imageRef} className={styles.image} style={imageStyle} aria-hidden="true">
+        {image && <img src={image} alt="" loading="lazy" decoding="async" style={{ objectPosition: position }} />}
+      </div>
     </div>
   );
 }

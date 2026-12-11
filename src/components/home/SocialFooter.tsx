@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const INSTAGRAM_URL =
   "https://www.instagram.com/nyotasprings?igsi=MXIwMXEzamxkOGZyMw%3D%3D";
@@ -7,8 +7,8 @@ const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61590091120423";
 const TIKTOK_URL =
   "https://www.tiktok.com/@nyotaspringscampmara?_r=1&_t=ZS-99RfZPffxFR";
 
-const fallbackSocialImage =
-  "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
+import InstagramCarousel from "./InstagramCarousel";
+import { media } from "@/data/media";
 
 type IconProps = {
   children: ReactNode;
@@ -110,41 +110,34 @@ export default function SocialFooter() {
     {
       image:
         process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_IMAGE_1 ||
-        process.env.NEXT_PUBLIC_NYOTA_FAMILY_SUITE_IMAGE ||
-        fallbackSocialImage,
+        media.family,
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_1 || INSTAGRAM_URL,
     },
     {
       image:
         process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_IMAGE_2 ||
-        process.env.NEXT_PUBLIC_NYOTA_STANDARD_SUITE_IMAGE ||
-        fallbackSocialImage,
+        media.standard,
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_2 || INSTAGRAM_URL,
     },
     {
       image:
         process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_IMAGE_3 ||
-        process.env.NEXT_PUBLIC_NYOTA_ABOUT_IMAGE_SOFT ||
-        fallbackSocialImage,
+        media.aboutSoft,
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_3 || INSTAGRAM_URL,
     },
     {
       image:
         process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_IMAGE_4 ||
-        process.env.NEXT_PUBLIC_NYOTA_ABOUT_IMAGE_ARCH ||
-        fallbackSocialImage,
+        media.aboutArch,
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_4 || INSTAGRAM_URL,
     },
     {
       image:
         process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_IMAGE_5 ||
-        process.env.NEXT_PUBLIC_NYOTA_PRIVATE_CAMP_IMAGE ||
-        fallbackSocialImage,
+        media.privateCamp,
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_5 || INSTAGRAM_URL,
     },
   ];
-
-  const rotations = ["-11deg", "-4deg", "8deg", "-6deg", "12deg"];
 
   return (
     <section className={styles.shell} aria-label="Nyota Springs social media and footer">
@@ -158,32 +151,7 @@ export default function SocialFooter() {
           </a>
         </div>
 
-        <div className={styles.instagramRail} aria-label="Nyota Springs Instagram preview">
-          {instagramPosts.map((post, index) => {
-            const style = {
-              "--social-image": `url("${post.image}")`,
-              "--social-rotation": rotations[index],
-              "--social-index": index,
-            } as CSSProperties;
-
-            return (
-              <a
-                href={post.url}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.instagramCard}
-                style={style}
-                key={`${post.image}-${index}`}
-                aria-label={`Open Nyota Springs Instagram post ${index + 1}`}
-              >
-                <span className={styles.instagramImage} aria-hidden="true" />
-                <span className={styles.instagramOverlay} aria-hidden="true">
-                  <InstagramIcon className={styles.instagramOverlayIcon} />
-                </span>
-              </a>
-            );
-          })}
-        </div>
+        <InstagramCarousel posts={instagramPosts} />
       </div>
 
       <footer className={styles.footer}>

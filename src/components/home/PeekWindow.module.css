@@ -1,8 +1,21 @@
-.window {
+:where(.window) {
+  /*
+   * Keep this as a zero-specificity default.
+   *
+   * PeekWindow is reused inside page-specific masks such as
+   * .roomMainWindow, .roomDetailWindow and .ambienceWindow. Those masks
+   * often need position:absolute. A normal `.window { position:relative }`
+   * can win the CSS-module cascade and collapse absolutely positioned
+   * image windows to zero height.
+   *
+   * :where() keeps relative positioning as the fallback while allowing the
+   * page-specific class passed through `className` to override it.
+   */
   position: relative;
   overflow: hidden;
   background: none !important;
   isolation: isolate;
+  border-radius: var(--nyota-radius, 12px);
   contain: paint;
 }
 
@@ -13,7 +26,7 @@
   width: 100%;
   height: var(--peek-height, 165%);
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: var(--peek-fit, cover);
   transform: translate3d(
     0,
     calc(-50% + var(--peek-shift, 0px)),
@@ -33,3 +46,5 @@
     will-change: auto;
   }
 }
+
+.image > img { display:block; width:100%; height:100%; object-fit:var(--peek-fit,cover); border-radius:0; }

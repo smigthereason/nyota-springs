@@ -1,0 +1,114 @@
+{
+  "standard": {
+    "path": "/gallery-curated/IMG_2955-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/b2c6ad60cdc7181fe639a925-103dc9fc199cb19a.jpg",
+    "category": "double-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_2955-HDR.jpg",
+    "sha256": "103dc9fc199cb19a34cccc14da82821d55d81607f6300637bac50fad03e2b2cf"
+  },
+  "standardSecondary": {
+    "path": "/gallery-curated/IMG_3329-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/673dd61ca408799e48c502bb-a8c5be38b4bf2975.jpg",
+    "category": "double-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_3329-HDR.jpg",
+    "sha256": "a8c5be38b4bf29754574b58f4377d7464fc5bcb00a394ca6e7a298721ed64013"
+  },
+  "superior": {
+    "path": "/gallery-curated/IMG_3358.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/3f679a806975b47f564b5c79-fe0a0cabc2f8e9a1.jpg",
+    "category": "twin-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_3358.jpg",
+    "sha256": "fe0a0cabc2f8e9a1ce375e1cd64346cbf5f21c4de788f42724b6ad86ce7e6d8e"
+  },
+  "superiorSecondary": {
+    "path": "/gallery-curated/IMG_3436.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/58716b97e2012ae8bd8e80b3-fd11ad5823b2b39a.jpg",
+    "category": "twin-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_3436.jpg",
+    "sha256": "fd11ad5823b2b39a9bbcd6c1fbf0c0de49723482367b2baaf6e9bdcb9f54f8e1"
+  },
+  "executive": {
+    "path": "/gallery-curated/IMG_4145-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/48e0e71180d1e848884042fb-82f4e4c7bf48873e.jpg",
+    "category": "executive-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-7/IMG_4145-HDR.jpg",
+    "sha256": "82f4e4c7bf48873e662c63a75b0e6a791617a63b95351cb210c32c393e6e1f2d"
+  },
+  "executiveSecondary": {
+    "path": "/gallery-curated/IMG_4262.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/29a39aa5188087562f7cf627-b76c527a72aa2df9.jpg",
+    "category": "executive-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-7/IMG_4262.jpg",
+    "sha256": "b76c527a72aa2df96d17cd3dd6bd96c96510bcce6023338ab187f918c1a80972"
+  },
+  "family": {
+    "path": "/gallery-curated/IMG_3644-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/9e641b3bbe06ddb1ad386cf5-7e322a1b2d1fbfe5.jpg",
+    "category": "family-tent-two",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_3644-HDR.jpg",
+    "sha256": "7e322a1b2d1fbfe5b4a8a649824899de19a99d309e255d117546c7612da29f35"
+  },
+  "familySecondary": {
+    "path": "/gallery-curated/IMG_3620-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/14ff1a946ae4a1aac76a8d49-b86582211fc5d59a.jpg",
+    "category": "family-tent-two",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_3620-HDR.jpg",
+    "sha256": "b86582211fc5d59a49e41fb9d810a3fadb32dcc57d4102a744badc1cd08058b0"
+  },
+  "galleryDining": {
+    "path": "/gallery-curated/IMG_3176.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/290d617bd80c1e19da824d9a-96a5840350ce6d50.jpg",
+    "category": "outside-lunch",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-9/IMG_3176.jpg",
+    "sha256": "96a5840350ce6d501b5020a598206132e4011513bb50f619b9b8007b5e3ca8b6"
+  },
+  "galleryInterior": {
+    "path": "/gallery-curated/IMG_2982-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/5b2e501b99c7b4c58873e786-9325576f83f92448.jpg",
+    "category": "double-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_2982-HDR.jpg",
+    "sha256": "9325576f83f9244839ce17c2986bb9a6c6a8b40b641574c8e4b54cf43a731f8b"
+  },
+  "journalWildlife": {
+    "path": "/gallery-curated/IMG_3138.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/8cb0176a4b9b9abaca8665b9-2a9e7ffc21708a4e.jpg",
+    "category": "outside-lunch",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-9/IMG_3138.jpg",
+    "sha256": "2a9e7ffc21708a4eadf4f15d0826422203caaf2682a3b7692147df70f8be5e72"
+  },
+  "journalWoodland": {
+    "path": "/gallery-curated/IMG_3833.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/1234e375ffa0967df793da6a-4de1d033178b0116.jpg",
+    "category": "bush-breakfast",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-10/IMG_3833.jpg",
+    "sha256": "4de1d033178b01169d9d1b40c4d87e7ef61ffb6fef47b4cf4f44410269cf9cf4"
+  },
+  "journalBreakfast": {
+    "path": "/gallery-curated/IMG_3880.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/1dad6088818d382f8179c7dd-59818667a2cd39dc.jpg",
+    "category": "bush-breakfast",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-10/IMG_3880.jpg",
+    "sha256": "59818667a2cd39dcf536931685a682c93211b818b39f89132a57a79648cb3291"
+  },
+  "journalWalk": {
+    "path": "/gallery-curated/IMG_3791.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/647ad88f8f7c5416bd04f74f-4cf3265e034151a9.jpg",
+    "category": "bush-breakfast",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-10/IMG_3791.jpg",
+    "sha256": "4cf3265e034151a93f0c40790d113c1a298c5e332e5cd17800e1ebe86b913559"
+  },
+  "journalCamp": {
+    "path": "/gallery-curated/IMG_4131.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/30ed07616f103ad1e2eefee9-2db27d7e4520d943.jpg",
+    "category": "executive-room",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-7/IMG_4131.jpg",
+    "sha256": "2db27d7e4520d94376c38eea13ab26cab732e663f86bee51902fa0c9ba0bb8e3"
+  },
+  "journalLandscape": {
+    "path": "/gallery-curated/IMG_3865.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/a8dc5dd56fc45d8e96ed6d11-9073b9b00a1e0023.jpg",
+    "category": "bush-breakfast",
+    "source": "https://nyotasprings.com/wp-content/uploads/nyota-gallery/set-10/IMG_3865.jpg",
+    "sha256": "9073b9b00a1e0023231a830f08059d08a835ebd7bfba2222798384d607e08f2e"
+  }
+}

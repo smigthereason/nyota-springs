@@ -1,0 +1,12 @@
+{
+  "guidedWalk": {
+    "path": "/home-gallery/IMG_3814.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/db89a03f8771529e9c4b3149-eeb4d823046e044d.jpg",
+    "sha256": "eeb4d823046e044d3c943158d24d9cd9489147b039b27917c48d0fccc21cbc79"
+  },
+  "zebra": {
+    "path": "/home-gallery/IMG_3168.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/264005a2aad41d70892a3aed-b2fd4c23305413bd.jpg",
+    "sha256": "b2fd4c23305413bd2c2e13ecd5b431abfbcb46428e5149c205b8fc16259b8cd3"
+  }
+}

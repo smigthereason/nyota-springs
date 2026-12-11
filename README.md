@@ -50,3 +50,7 @@ Next planned sections:
 
 1. Editorial brand introduction
 2. The Camp asymmetric story section
+
+## Holiday revamp completion
+
+See [launch handover](docs/NYOTA-LAUNCH.md) for the nine-page content audit, media preservation, client confirmations and smoke tests. `docs/nyota-media.env.example` is the deduplicated public-media reference. `node --experimental-strip-types --test tests/nyota-launch.test.mjs` runs standalone regression checks on Node 22. The enquiry is an email-draft workflow, not a confirmed booking or server-side submission.
