@@ -1,10 +1,15 @@
 import PeekWindow from "@/components/home/PeekWindow";
 import heroFilms from "@/data/hero-films.json";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site-metadata";
 import { EditorialHero, Section, Cta } from "@/components/editorial/Editorial";
 import { journal } from "@/data/journal";
 import travel from "@/components/editorial/TravelEditorial.module.css";
-export const metadata: Metadata = { title: "Journal | Nyota Springs Maasai Mara", description: "Notes on wildlife, the Olmeirui River, camp honey, migration and the Siana landscape." };
+export const metadata: Metadata = pageMetadata(
+  "/journal",
+  "Journal | Nyota Springs Maasai Mara",
+  "Notes on wildlife, the Olmeirui River, camp honey, migration and the Siana landscape.",
+);
 function StoryCopy({story}:{story:typeof journal[number]}) { return <div className={travel.journalCopy}><p className={travel.eyebrow}>{story.category}</p><h3>{story.title}</h3><p>{story.text}</p>{!story.original&&<p className={travel.photoNote}>Photograph from the Nyota Springs gallery · {story.alt}</p>}{story.paragraphs.length>0&&<details><summary>Read the story <span aria-hidden="true">↓</span></summary>{story.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</details>}</div>; }
 export default function JournalPage() { const [lead,...rest]=journal;return <>
   <EditorialHero eyebrow="The journal" title="Notes from the Mara." summary="Discover the wildlife, seasons and small details that make this landscape remarkable." film={heroFilms.journal} />

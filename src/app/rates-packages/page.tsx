@@ -1,5 +1,6 @@
 import heroFilms from "@/data/hero-films.json";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site-metadata";
 import Link from "next/link";
 import { EditorialHero, Section, Cards } from "@/components/editorial/Editorial";
 import styles from "@/components/editorial/Editorial.module.css";
@@ -7,7 +8,11 @@ import travel from "@/components/editorial/TravelEditorial.module.css";
 import { contact, stayModes } from "@/data/visitor";
 import { activities } from "@/data/rates";
 import RateExplorer from "@/components/editorial/RateExplorer";
-export const metadata: Metadata = { title: "Rates & Packages | Nyota Springs Maasai Mara", description: "Explore suite rates, seasonal packages, safari extras and request a tailored quotation for your visit." };
+export const metadata: Metadata = pageMetadata(
+  "/rates-packages",
+  "Rates & Packages | Nyota Springs Maasai Mara",
+  "Explore suite rates, seasonal packages, safari extras and request a tailored quotation for your visit.",
+);
 export default function RatesPage() { return <>
   <EditorialHero eyebrow="Rates & packages" title="A stay shaped around you." summary="Choose your suite, season and guest residency to explore the published rates, then request a personalised quote." film={heroFilms.rates}><a data-spring="" className={styles.button} href="#rates">Explore rates</a></EditorialHero>
   <Section eyebrow="2026 / 2027" title="Choose your Mara escape." id="rates"><RateExplorer /></Section>

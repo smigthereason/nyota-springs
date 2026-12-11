@@ -1,10 +1,15 @@
 import PeekWindow from "@/components/home/PeekWindow";
 import heroFilms from "@/data/hero-films.json";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site-metadata";
 import { EditorialHero, Section, Cta } from "@/components/editorial/Editorial";
 import styles from "@/components/editorial/Editorial.module.css";
 import { media } from "@/data/media";
-export const metadata: Metadata = { title: "Gallery | Nyota Springs Maasai Mara", description: "Explore genuine Nyota Springs photography and films of suites, the camp, dining and the Maasai Mara." };
+export const metadata: Metadata = pageMetadata(
+  "/gallery",
+  "Gallery | Nyota Springs Maasai Mara",
+  "Explore genuine Nyota Springs photography and films of suites, the camp, dining and the Maasai Mara.",
+);
 export default function GalleryPage() { const photos = [
   [media.accommodation,"Accommodation"], [media.galleryInterior,"Suite interiors"], [media.family,"Family suite"], [media.galleryDining,"Dining"], [media.river,"River and grounds"], [media.wildlife,"Wildlife"], [media.camp,"The camp"], [media.land,"The landscape"], [media.people,"Life at Nyota Springs"],
 ]; return <>

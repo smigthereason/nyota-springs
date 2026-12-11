@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, siteUrl } from "@/data/site-metadata";
 import type { ReactNode } from "react";
 // Bundle font assets locally rather than fetching Google Fonts during compilation.
 import "@fontsource/cormorant-garamond/400.css";
@@ -12,11 +13,18 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nyotasprings.com"),
-  icons: { icon: "/brand/nyota-logo-cream.png" },
-  title: "Nyota Springs | Maasai Mara",
-  description: "A quiet safari experience in the Maasai Mara.",
-  openGraph: { siteName: "Nyota Springs", type: "website", images: [process.env.NEXT_PUBLIC_NYOTA_HERO_IMAGE || "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_4470.jpg"] },
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata("/", "Nyota Springs | Maasai Mara", "A quiet safari experience in the Maasai Mara."),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
