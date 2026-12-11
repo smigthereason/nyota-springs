@@ -140,8 +140,8 @@
 .textLink, .primaryCta, .secondaryCta { display: inline-flex; justify-content: center; align-items: center; gap: .7rem; min-height: 48px; padding: .85rem 1.15rem; border: 1px solid transparent; border-radius: 12px; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-align: center; text-transform: uppercase; text-decoration: none; transition: background 180ms ease, transform 180ms ease; }
 .textLink { margin-top: 1.5rem; background: #91432d; color: #fff; }
 .arrow { width: 1.1rem; height: 1.1rem; flex: none; }
-.textLink:hover, .primaryCta:hover { background: #74301e; }
-.secondaryCta:hover { background: #eee4d5; color: #302820; }
+
+
 .textLink:focus-visible, .primaryCta:focus-visible, .secondaryCta:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .roomVisuals { position: relative; min-width: 0; aspect-ratio: 5 / 4; }
 .roomMainWindow { position: absolute; inset: 0 8% 5% 0; border-radius: 12px; overflow: hidden; }
@@ -227,3 +227,29 @@
 @media (prefers-reduced-motion: reduce) {
   .textLink, .primaryCta, .secondaryCta { transition: none; }
 }
+
+/* Liquid hover: the existing hover colour rises from the bottom and drains on exit. */
+.textLink, .primaryCta { background-color: var(--nyota-button-rest); --nyota-fill: var(--nyota-button-fill); }
+.secondaryCta { --nyota-fill: #eee4d5; }
+.textLink, .primaryCta,
+.secondaryCta {
+  background-image: linear-gradient(var(--nyota-fill), var(--nyota-fill));
+  background-size: 100% 0%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transition: background-size .65s cubic-bezier(.42,0,.58,1), color .25s ease, border-color .3s ease, transform .22s ease;
+}
+@media (hover: hover) {
+.textLink:not(:disabled, [aria-disabled="true"]):hover,
+.primaryCta:not(:disabled, [aria-disabled="true"]):hover,
+.secondaryCta:not(:disabled, [aria-disabled="true"]):hover { background-size: 100% 100%; }
+}
+.textLink:not(:disabled, [aria-disabled="true"]):focus-visible,
+.primaryCta:not(:disabled, [aria-disabled="true"]):focus-visible,
+.secondaryCta:not(:disabled, [aria-disabled="true"]):focus-visible { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+.textLink, .primaryCta,
+.secondaryCta { transition: none; }
+}
+@media (hover: hover) { .secondaryCta:hover { color: #302820; } }
+.secondaryCta:focus-visible { color: #302820; }

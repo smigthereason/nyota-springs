@@ -5,6 +5,7 @@ import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource-variable/manrope";
+import SpringFeedback from "@/components/layout/SpringFeedback";
 import WeightedScroll from "@/components/layout/WeightedScroll";
 import Header from "@/components/layout/Header";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -20,9 +21,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <WeightedScroll />
+        <SpringFeedback />
         <Header />
         <main>{children}</main>
         <SiteFooter />

@@ -1,0 +1,1028 @@
+{
+  "/accommodation-gallery/IMG_2934.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "d388b1435a24f158b798a38484574a303f1bf15716c2e08888a4c6c8ea3d09fb",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/d388b1435a24f158b798-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/d388b1435a24f158b798-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/d388b1435a24f158b798-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/d388b1435a24f158b798-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/d388b1435a24f158b798-1920.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3043-scaled.jpg": {
+    "width": 1707,
+    "height": 2560,
+    "sha256": "94f541a6bb82205f9e729e3b3c0b03d4cd6341efafdab9259948daeee582f6ff",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/94f541a6bb82205f9e72-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/94f541a6bb82205f9e72-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/94f541a6bb82205f9e72-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/94f541a6bb82205f9e72-1440.webp"
+      },
+      {
+        "width": 1707,
+        "src": "/responsive-photos/94f541a6bb82205f9e72-1707.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3173.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "61ebcf7e3d6e79596c806adb452d4a6bbfb5a0741228705eb4b591a1ffef60ec",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/61ebcf7e3d6e79596c80-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/61ebcf7e3d6e79596c80-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/61ebcf7e3d6e79596c80-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/61ebcf7e3d6e79596c80-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/61ebcf7e3d6e79596c80-1920.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3335.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "97097d4287549c906819671e07b90bc01f669adbd726f5f3d672e74bf16257a4",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/97097d4287549c906819-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/97097d4287549c906819-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/97097d4287549c906819-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/97097d4287549c906819-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/accommodation-gallery/IMG_3335.jpg"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3471-scaled.jpg": {
+    "width": 1707,
+    "height": 2560,
+    "sha256": "79f6282a3b63d232c7fc8ea219f4fd2d56bc3634fc3124c1bc29099d3a6b1e56",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/79f6282a3b63d232c7fc-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/79f6282a3b63d232c7fc-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/79f6282a3b63d232c7fc-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/79f6282a3b63d232c7fc-1440.webp"
+      },
+      {
+        "width": 1707,
+        "src": "/accommodation-gallery/IMG_3471-scaled.jpg"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3521-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "f712a37b02a181e01bf95e8c4ba848cc59a022dd3309b9d34e9f56117fa0fa06",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/f712a37b02a181e01bf9-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/f712a37b02a181e01bf9-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/f712a37b02a181e01bf9-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/f712a37b02a181e01bf9-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/accommodation-gallery/IMG_3521-HDR.jpg"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3545-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "169cc9c3fd214cb743f21430bc3de7b5d600473764288befec09a01a447408ac",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/169cc9c3fd214cb743f2-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/169cc9c3fd214cb743f2-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/169cc9c3fd214cb743f2-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/169cc9c3fd214cb743f2-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/169cc9c3fd214cb743f2-1920.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_3632-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "eccb94bcae6b58b587be60263724ac059d09d38f5dc5b4fa159345326e96cde3",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/eccb94bcae6b58b587be-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/eccb94bcae6b58b587be-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/eccb94bcae6b58b587be-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/eccb94bcae6b58b587be-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/eccb94bcae6b58b587be-1920.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_4178.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "00139e1ac352207166ecd4fe23632964dddaff17fa844a20bcb7f6b033ab1857",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/00139e1ac352207166ec-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/00139e1ac352207166ec-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/00139e1ac352207166ec-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/00139e1ac352207166ec-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/00139e1ac352207166ec-1920.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_4259.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "6a0ed48a869a1b958283a1e55d0308d42659bb1d991558e4499a5b0c6b3f54a3",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/6a0ed48a869a1b958283-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/6a0ed48a869a1b958283-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/6a0ed48a869a1b958283-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/6a0ed48a869a1b958283-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/6a0ed48a869a1b958283-1920.webp"
+      }
+    ]
+  },
+  "/accommodation-gallery/IMG_4338-scaled.jpg": {
+    "width": 1707,
+    "height": 2560,
+    "sha256": "b0b02de3cafffad322a08f798209618beffdd944014813b6836b85591836738f",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/b0b02de3cafffad322a0-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/b0b02de3cafffad322a0-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/b0b02de3cafffad322a0-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/b0b02de3cafffad322a0-1440.webp"
+      },
+      {
+        "width": 1707,
+        "src": "/responsive-photos/b0b02de3cafffad322a0-1707.webp"
+      }
+    ]
+  },
+  "/camp-gallery/IMG_3134.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "cb26b222ab2fbdbf908413576740ba8e039fbd5c3f20535b67083e3d7110074c",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/cb26b222ab2fbdbf9084-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/cb26b222ab2fbdbf9084-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/cb26b222ab2fbdbf9084-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/cb26b222ab2fbdbf9084-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/cb26b222ab2fbdbf9084-1920.webp"
+      }
+    ]
+  },
+  "/camp-gallery/IMG_3144.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "81a557ed382fed1333b667d3084021f75efeffaf0edff11b6736b13ac845a907",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/81a557ed382fed1333b6-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/81a557ed382fed1333b6-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/81a557ed382fed1333b6-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/81a557ed382fed1333b6-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/81a557ed382fed1333b6-1920.webp"
+      }
+    ]
+  },
+  "/camp-gallery/IMG_3791.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "4cf3265e034151a93f0c40790d113c1a298c5e332e5cd17800e1ebe86b913559",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/camp-gallery/IMG_3791.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_2955-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "103dc9fc199cb19a34cccc14da82821d55d81607f6300637bac50fad03e2b2cf",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/103dc9fc199cb19a34cc-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/103dc9fc199cb19a34cc-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/103dc9fc199cb19a34cc-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/103dc9fc199cb19a34cc-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/103dc9fc199cb19a34cc-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_2982-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "9325576f83f9244839ce17c2986bb9a6c6a8b40b641574c8e4b54cf43a731f8b",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/9325576f83f9244839ce-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/9325576f83f9244839ce-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/9325576f83f9244839ce-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/9325576f83f9244839ce-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/9325576f83f9244839ce-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3138.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "2a9e7ffc21708a4eadf4f15d0826422203caaf2682a3b7692147df70f8be5e72",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/2a9e7ffc21708a4eadf4-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/2a9e7ffc21708a4eadf4-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/2a9e7ffc21708a4eadf4-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/2a9e7ffc21708a4eadf4-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/2a9e7ffc21708a4eadf4-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3176.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "96a5840350ce6d501b5020a598206132e4011513bb50f619b9b8007b5e3ca8b6",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/96a5840350ce6d501b50-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/96a5840350ce6d501b50-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/96a5840350ce6d501b50-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/96a5840350ce6d501b50-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/96a5840350ce6d501b50-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3329-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "a8c5be38b4bf29754574b58f4377d7464fc5bcb00a394ca6e7a298721ed64013",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/a8c5be38b4bf29754574-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/a8c5be38b4bf29754574-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/a8c5be38b4bf29754574-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/a8c5be38b4bf29754574-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_3329-HDR.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3358.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "fe0a0cabc2f8e9a1ce375e1cd64346cbf5f21c4de788f42724b6ad86ce7e6d8e",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/fe0a0cabc2f8e9a1ce37-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/fe0a0cabc2f8e9a1ce37-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/fe0a0cabc2f8e9a1ce37-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/fe0a0cabc2f8e9a1ce37-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/fe0a0cabc2f8e9a1ce37-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3436.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "fd11ad5823b2b39a9bbcd6c1fbf0c0de49723482367b2baaf6e9bdcb9f54f8e1",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/fd11ad5823b2b39a9bbc-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/fd11ad5823b2b39a9bbc-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/fd11ad5823b2b39a9bbc-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/fd11ad5823b2b39a9bbc-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_3436.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3620-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "b86582211fc5d59a49e41fb9d810a3fadb32dcc57d4102a744badc1cd08058b0",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/b86582211fc5d59a49e4-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/b86582211fc5d59a49e4-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/b86582211fc5d59a49e4-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/b86582211fc5d59a49e4-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/b86582211fc5d59a49e4-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3644-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "7e322a1b2d1fbfe5b4a8a649824899de19a99d309e255d117546c7612da29f35",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/7e322a1b2d1fbfe5b4a8-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/7e322a1b2d1fbfe5b4a8-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/7e322a1b2d1fbfe5b4a8-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/7e322a1b2d1fbfe5b4a8-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_3644-HDR.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3791.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "4cf3265e034151a93f0c40790d113c1a298c5e332e5cd17800e1ebe86b913559",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/4cf3265e034151a93f0c-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_3791.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3833.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "4de1d033178b01169d9d1b40c4d87e7ef61ffb6fef47b4cf4f44410269cf9cf4",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/4de1d033178b01169d9d-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/4de1d033178b01169d9d-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/4de1d033178b01169d9d-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/4de1d033178b01169d9d-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_3833.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3865.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "9073b9b00a1e0023231a830f08059d08a835ebd7bfba2222798384d607e08f2e",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/9073b9b00a1e0023231a-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/9073b9b00a1e0023231a-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/9073b9b00a1e0023231a-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/9073b9b00a1e0023231a-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_3865.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_3880.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "59818667a2cd39dcf536931685a682c93211b818b39f89132a57a79648cb3291",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/59818667a2cd39dcf536-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/59818667a2cd39dcf536-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/59818667a2cd39dcf536-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/59818667a2cd39dcf536-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/59818667a2cd39dcf536-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_4131.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "2db27d7e4520d94376c38eea13ab26cab732e663f86bee51902fa0c9ba0bb8e3",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/2db27d7e4520d94376c3-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/2db27d7e4520d94376c3-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/2db27d7e4520d94376c3-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/2db27d7e4520d94376c3-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/gallery-curated/IMG_4131.jpg"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_4145-HDR.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "82f4e4c7bf48873e662c63a75b0e6a791617a63b95351cb210c32c393e6e1f2d",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/82f4e4c7bf48873e662c-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/82f4e4c7bf48873e662c-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/82f4e4c7bf48873e662c-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/82f4e4c7bf48873e662c-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/82f4e4c7bf48873e662c-1920.webp"
+      }
+    ]
+  },
+  "/gallery-curated/IMG_4262.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "b76c527a72aa2df96d17cd3dd6bd96c96510bcce6023338ab187f918c1a80972",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/b76c527a72aa2df96d17-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/b76c527a72aa2df96d17-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/b76c527a72aa2df96d17-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/b76c527a72aa2df96d17-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/b76c527a72aa2df96d17-1920.webp"
+      }
+    ]
+  },
+  "/home-gallery/IMG_3168.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "b2fd4c23305413bd2c2e13ecd5b431abfbcb46428e5149c205b8fc16259b8cd3",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/b2fd4c23305413bd2c2e-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/b2fd4c23305413bd2c2e-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/b2fd4c23305413bd2c2e-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/b2fd4c23305413bd2c2e-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/b2fd4c23305413bd2c2e-1920.webp"
+      }
+    ]
+  },
+  "/home-gallery/IMG_3814.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "eeb4d823046e044d3c943158d24d9cd9489147b039b27917c48d0fccc21cbc79",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/eeb4d823046e044d3c94-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/eeb4d823046e044d3c94-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/eeb4d823046e044d3c94-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/eeb4d823046e044d3c94-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/eeb4d823046e044d3c94-1920.webp"
+      }
+    ]
+  },
+  "/media-repairs/IMG_2587-scaled.jpg": {
+    "width": 1834,
+    "height": 2560,
+    "sha256": "46df2e6c1ffe58b13eaaffc5e5badeb8b66b7ac6e68898f1284ce9ef4dc7985b",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/46df2e6c1ffe58b13eaa-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/46df2e6c1ffe58b13eaa-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/46df2e6c1ffe58b13eaa-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/46df2e6c1ffe58b13eaa-1440.webp"
+      },
+      {
+        "width": 1834,
+        "src": "/responsive-photos/46df2e6c1ffe58b13eaa-1834.webp"
+      }
+    ]
+  },
+  "/media-repairs/IMG_3201.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "5c57de0a3486140e21005b8053de32e234b4e3376fc96385c5d85bcb71e37b1f",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/5c57de0a3486140e2100-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/5c57de0a3486140e2100-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/5c57de0a3486140e2100-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/5c57de0a3486140e2100-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/5c57de0a3486140e2100-1920.webp"
+      }
+    ]
+  },
+  "/media-repairs/IMG_3899.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "2c4df5d4d107c83f2e2c441bbfb7e45a3d46e750ecf11c419fadae5cacfbb9e2",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/2c4df5d4d107c83f2e2c-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/2c4df5d4d107c83f2e2c-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/2c4df5d4d107c83f2e2c-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/2c4df5d4d107c83f2e2c-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media-repairs/IMG_3899.jpg"
+      }
+    ]
+  },
+  "/media-repairs/IMG_3940.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "d44dbc27a8bd1cc96840806a035d8b19509106c7f04946933adfdbdab0f2598c",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/d44dbc27a8bd1cc96840-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/d44dbc27a8bd1cc96840-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/d44dbc27a8bd1cc96840-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/d44dbc27a8bd1cc96840-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/d44dbc27a8bd1cc96840-1920.webp"
+      }
+    ]
+  },
+  "/media-repairs/IMG_4437.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "d40b38f24ac3485213727efc09573e21706447a16ed1dd140301eef3df012805",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/d40b38f24ac348521372-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/d40b38f24ac348521372-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/d40b38f24ac348521372-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/d40b38f24ac348521372-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/d40b38f24ac348521372-1920.webp"
+      }
+    ]
+  },
+  "/media-repairs/IMG_4485.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "sha256": "9cede35efda8823b52c2b8d0bbf3ad60fdee5b7ab87ffb34c6428c8b19eb0ff1",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/responsive-photos/9cede35efda8823b52c2-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/responsive-photos/9cede35efda8823b52c2-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/responsive-photos/9cede35efda8823b52c2-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/responsive-photos/9cede35efda8823b52c2-1440.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/responsive-photos/9cede35efda8823b52c2-1920.webp"
+      }
+    ]
+  }
+}

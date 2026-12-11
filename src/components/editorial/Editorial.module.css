@@ -32,16 +32,12 @@
 .actions { display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1.5rem; }
 .button,.outline { display:inline-flex; justify-content:center; align-items:center; min-height:3rem; padding:.9rem 1.5rem; text-transform:uppercase; font-size:.75rem; letter-spacing:.1em; font-weight:700; cursor:pointer; border:1px solid transparent; border-radius:var(--nyota-radius,12px); text-decoration:none; }
 .button { background:#91432d; color:white; }
-.button:hover { background:#74301e; }
+
 .outline { border-color:currentColor; background:transparent; color:inherit; }
-.outline:hover { opacity:.8; }
+
 .section a:not(.button):not(.outline) { text-decoration:underline; text-underline-offset:.2em; }
 .section :focus-visible,.hero :focus-visible,.cta :focus-visible { outline:2px solid #bd633f; outline-offset:4px; }
 .intro { max-width:48rem; margin:0 auto 2rem; text-align:center; }
-.faq { max-width:55rem; margin:auto; }
-.faq details { border-bottom:1px solid #cbbba8; padding:1.15rem 0; }
-.faq summary { cursor:pointer; font-weight:700; }
-.faq p { margin-bottom:0; }
 .form { max-width:55rem; margin:auto; display:grid; gap:1rem; }
 .formGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 .form label { display:grid; gap:.5rem; font-size:.85rem; font-weight:600; min-width:0; }
@@ -63,3 +59,27 @@
 .card > .storyPhoto { padding:0; }
 .nightArt { aspect-ratio:4/3; display:grid; place-items:center; background:radial-gradient(ellipse at 70% 25%,#504235,#292c32 65%,#202227); color:#ebd1a2; }
 .nightArt svg { width:90%; height:auto; }
+
+/* Liquid hover: the existing hover colour rises from the bottom and drains on exit. */
+.button { background-color: var(--nyota-button-rest); --nyota-fill: var(--nyota-button-fill); }
+.outline { --nyota-fill: #91432d; }
+.button,
+.outline {
+  background-image: linear-gradient(var(--nyota-fill), var(--nyota-fill));
+  background-size: 100% 0%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transition: background-size .65s cubic-bezier(.42,0,.58,1), color .25s ease, border-color .3s ease, transform .22s ease;
+}
+@media (hover: hover) {
+.button:not(:disabled, [aria-disabled="true"]):hover,
+.outline:not(:disabled, [aria-disabled="true"]):hover { background-size: 100% 100%; }
+}
+.button:not(:disabled, [aria-disabled="true"]):focus-visible,
+.outline:not(:disabled, [aria-disabled="true"]):focus-visible { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+.button,
+.outline { transition: none; }
+}
+@media (hover: hover) { .outline:not(:disabled, [aria-disabled="true"]):hover { color: #fff; border-color: #91432d; } }
+.outline:not(:disabled, [aria-disabled="true"]):focus-visible { color: #fff; border-color: #91432d; }

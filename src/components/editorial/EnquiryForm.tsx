@@ -46,6 +46,6 @@ export default function EnquiryForm({initial}:{initial:Initial}) {
     <p>We use these details only to prepare your enquiry in your browser. Sending it via your email app shares them with the reservations team.</p>
     <button className={styles.button} type="submit">Prepare email enquiry</button>
     <p role="status" className={styles.formStatus}>{status}</p>
-    {draft&&<><label>Enquiry draft<textarea readOnly value={draft} rows={12}/></label><div className={styles.actions}><a className={styles.button} href={emailLink}>Open email app</a><button className={styles.outline} type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setStatus("Draft copied. Paste into your email and send to reservations.");}catch{setStatus("Copy the draft manually from the text box.");}}}>Copy draft</button></div></>}
+    {draft&&<><label>Enquiry draft<textarea readOnly value={draft} rows={12}/></label><div className={styles.actions}><a data-spring="" className={styles.button} href={emailLink}>Open email app</a><button className={styles.outline} type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setStatus("Draft copied. Paste into your email and send to reservations.");}catch{setStatus("Copy the draft manually from the text box.");}}}>Copy draft</button></div></>}
   </form>;
 }

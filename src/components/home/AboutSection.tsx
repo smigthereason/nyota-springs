@@ -156,7 +156,7 @@ export default function AboutSection() {
           />
 
           <div className="about-metroluxe__more-wrap">
-            <Link href="/the-camp" className="about-metroluxe__more">
+            <Link data-spring="" href="/the-camp" className="about-metroluxe__more">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
               <strong>More about the camp</strong>
             </Link>

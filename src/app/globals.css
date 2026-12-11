@@ -3,11 +3,20 @@
   --font-sans: "Manrope Variable";
   --nyota-cream: #f7f2e9;
   --nyota-rust: #cf623e;
+  --nyota-button-fill: #b65338;
+  --nyota-button-rest: rgb(182 83 56 / 50%);
   --nyota-charcoal: #171717;
   --header-line: rgba(255, 255, 255, 0.22);
   --page-gutter: clamp(1.75rem, 5.6vw, 5.75rem);
   --utility-height: 6rem;
   --nav-height: 4.65rem;
+}
+
+/* Touch-first devices have no reliable hover: show solid brand buttons at rest. */
+@media (hover: none), (pointer: coarse) {
+  :root {
+    --nyota-button-rest: var(--nyota-button-fill);
+  }
 }
 
 * {
@@ -107,7 +116,6 @@ a {
 }
 
 .site-header__socials a:hover {
-  background: rgba(255, 255, 255, 0.26);
   transform: translateY(-1px);
 }
 
@@ -168,10 +176,8 @@ a {
   transition: background 180ms ease, color 180ms ease;
 }
 
-.site-header__reserve:hover {
-  background: #fff;
-  color: #222;
-}
+@media (hover: hover) { .site-header__reserve:hover { color: #222; } }
+.site-header__reserve:focus-visible { color: #222; }
 
 .site-header__menu-button {
   appearance: none;
@@ -434,7 +440,6 @@ a {
 }
 
 .hero-booking__action a:hover {
-  background: #b74f30;
   transform: translateY(-1px);
 }
 
@@ -530,7 +535,8 @@ a {
   color: rgba(255, 255, 255, 0.94);
 }
 
-.menu-drawer__nav a:hover {
+.menu-drawer__nav a:hover,
+.menu-drawer__nav a[aria-current="page"] {
   color: var(--nyota-rust);
 }
 
@@ -590,10 +596,8 @@ a {
   transition: background 180ms ease, color 180ms ease;
 }
 
-.menu-drawer__follow a:hover {
-  background: #fff;
-  color: #171717;
-}
+@media (hover: hover) { .menu-drawer__follow a:hover { color: #171717; } }
+.menu-drawer__follow a:focus-visible { color: #171717; }
 
 @keyframes backdrop-in {
   from { opacity: 0; }
@@ -969,7 +973,6 @@ a {
 
 .about-metroluxe__more:hover {
   transform: translateY(-5px);
-  background: #bc5334;
 }
 
 .about-metroluxe__services {
@@ -1433,7 +1436,6 @@ a {
 
 .stay-stack__cta:hover {
   transform: translateY(-2px);
-  background: #bb5133;
   border-color: #bb5133;
 }
 
@@ -1715,7 +1717,6 @@ a {
 }
 
 .hero-booking__action button:hover {
-  background: #b74f30;
   transform: translateY(-1px);
 }
 
@@ -1860,3 +1861,64 @@ html { scroll-behavior:smooth; }
 .stay-collection__link { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:.65rem .9rem; background:#91432d; color:#fff; border:0; border-radius:var(--nyota-radius); }
 
 @media(min-width:641px) { .hero-booking__field { padding-inline:clamp(.65rem,1.45vw,1.5rem); } }
+
+/* Shared press feedback: independent scale does not override hover transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, input[type=submit], input[type=button], input[type=reset], [role=button], [data-spring]):not(:disabled, [aria-disabled=true], .menu-overlay__backdrop):active {
+    scale: .955;
+  }
+}
+.menu-drawer__nav a[aria-current="page"] { font-weight: 600; }
+/* Liquid hover: the existing hover colour rises from the bottom and drains on exit. */
+.site-header__socials a { --nyota-fill: rgba(255,255,255,.26); }
+.site-header__reserve, .menu-drawer__follow a { --nyota-fill: #fff; }
+.hero-booking__action a, .hero-booking__action button,
+.about-metroluxe__more,
+.stay-stack__cta,
+.stay-collection__link {
+  background-color: var(--nyota-button-rest);
+  --nyota-fill: var(--nyota-button-fill);
+}
+.hero-booking__counter button { --nyota-fill: #ead8c4; }
+.site-header__socials a,
+.site-header__reserve, .menu-drawer__follow a,
+.hero-booking__action a, .hero-booking__action button,
+.about-metroluxe__more,
+.stay-stack__cta,
+.stay-collection__link,
+.hero-booking__counter button {
+  background-image: linear-gradient(var(--nyota-fill), var(--nyota-fill));
+  background-size: 100% 0%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transition: background-size .65s cubic-bezier(.42,0,.58,1), color .25s ease, border-color .3s ease, transform .22s ease;
+}
+@media (hover: hover) {
+.site-header__socials a:not(:disabled, [aria-disabled="true"]):hover,
+.site-header__reserve:not(:disabled, [aria-disabled="true"]):hover,
+.menu-drawer__follow a:not(:disabled, [aria-disabled="true"]):hover,
+.hero-booking__action a:not(:disabled, [aria-disabled="true"]):hover,
+.hero-booking__action button:not(:disabled, [aria-disabled="true"]):hover,
+.about-metroluxe__more:not(:disabled, [aria-disabled="true"]):hover,
+.stay-stack__cta:not(:disabled, [aria-disabled="true"]):hover,
+.stay-collection__link:not(:disabled, [aria-disabled="true"]):hover,
+.hero-booking__counter button:not(:disabled, [aria-disabled="true"]):hover { background-size: 100% 100%; }
+}
+.site-header__socials a:not(:disabled, [aria-disabled="true"]):focus-visible,
+.site-header__reserve:not(:disabled, [aria-disabled="true"]):focus-visible,
+.menu-drawer__follow a:not(:disabled, [aria-disabled="true"]):focus-visible,
+.hero-booking__action a:not(:disabled, [aria-disabled="true"]):focus-visible,
+.hero-booking__action button:not(:disabled, [aria-disabled="true"]):focus-visible,
+.about-metroluxe__more:not(:disabled, [aria-disabled="true"]):focus-visible,
+.stay-stack__cta:not(:disabled, [aria-disabled="true"]):focus-visible,
+.stay-collection__link:not(:disabled, [aria-disabled="true"]):focus-visible,
+.hero-booking__counter button:not(:disabled, [aria-disabled="true"]):focus-visible { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+.site-header__socials a,
+.site-header__reserve, .menu-drawer__follow a,
+.hero-booking__action a, .hero-booking__action button,
+.about-metroluxe__more,
+.stay-stack__cta,
+.stay-collection__link,
+.hero-booking__counter button { transition: none; }
+}

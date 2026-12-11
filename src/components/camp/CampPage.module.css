@@ -294,7 +294,7 @@
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
-/* Keep the HD image close to its native 3:2 ratio, not heavily enlarged. */
+/* Keep the HD wildlife mask at its native 3:2 ratio. */
 .wildlifeWide {
   width: 100%;
   min-height: 0;
@@ -860,3 +860,35 @@
   .wildlifeSection { padding-block: 3.75rem; }
   .pullQuote { border-left: none; padding-left: 0; }
 }
+
+/* Liquid hover: the existing hover colour rises from the bottom and drains on exit. */
+.primaryCta { background-color: var(--nyota-button-rest); border-color: var(--nyota-button-fill); color: #fff; --nyota-fill: var(--nyota-button-fill); }
+.secondaryCta { --nyota-fill: #f3efe6; }
+.primaryCta,
+.secondaryCta {
+  background-image: linear-gradient(var(--nyota-fill), var(--nyota-fill));
+  background-size: 100% 0%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transition: background-size .65s cubic-bezier(.42,0,.58,1), color .25s ease, border-color .3s ease, transform .22s ease;
+}
+@media (hover: hover) {
+.primaryCta:not(:disabled, [aria-disabled="true"]):hover,
+.secondaryCta:not(:disabled, [aria-disabled="true"]):hover { background-size: 100% 100%; }
+}
+.primaryCta:not(:disabled, [aria-disabled="true"]):focus-visible,
+.secondaryCta:not(:disabled, [aria-disabled="true"]):focus-visible { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+.primaryCta,
+.secondaryCta { transition: none; }
+}
+@media (hover: hover) { .secondaryCta:hover { color: #302820; } }
+.secondaryCta:focus-visible { color: #302820; }
+
+/* Improve small-text contrast without altering the accepted section surfaces. */
+.introSection .kicker, .wildlifeSection .kicker, .diningSection .kicker,
+.gettingHeading .kicker, .residentNote > p:first-child,
+.travelGrid article > span, .accessibilityNote span { color: #91432d; }
+.travelGrid article > p:first-of-type { color: #665d52; }
+.riverSection .kicker, .peopleSection .kicker, .peopleSection .textLink span { color: #ffdbbd; }
+.peopleCopy > p:not(.kicker) { color: #f3efe6; }

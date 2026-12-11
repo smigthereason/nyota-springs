@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { navigationItems } from "@/data/navigation";
 
@@ -38,6 +39,7 @@ function Icon({ type }: { type: "pin" | "phone" | "mail" }) {
 }
 
 export default function MobileMenu({ open, onClose }: MobileMenuProps) {
+  const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -109,7 +111,8 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
 
         <nav className="menu-drawer__nav" aria-label="Menu navigation">
           {navigationItems.map((item) => (
-            <Link key={item.href} href={item.href} onClick={onClose}>
+            <Link key={item.href} href={item.href} onClick={onClose}
+              aria-current={pathname === item.href ? "page" : undefined}>
               <span>{item.label}</span>
             </Link>
           ))}
@@ -125,9 +128,9 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
         <section className="menu-drawer__follow" aria-labelledby="menu-follow-title">
           <h2 id="menu-follow-title">Follow Us</h2>
           <div>
-            <a href="https://www.facebook.com/profile.php?id=61590091120423" target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
-            <a href="https://www.instagram.com/nyotasprings?igsi=MXIwMXEzamxkOGZyMw%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram">in</a>
-            <a href="https://www.tiktok.com/@nyotaspringscampmara?_r=1&_t=ZS-99RfZPffxFR" target="_blank" rel="noreferrer" aria-label="TikTok">♪</a>
+            <a data-spring="" href="https://www.facebook.com/profile.php?id=61590091120423" target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
+            <a data-spring="" href="https://www.instagram.com/nyotasprings?igsi=MXIwMXEzamxkOGZyMw%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram">in</a>
+            <a data-spring="" href="https://www.tiktok.com/@nyotaspringscampmara?_r=1&_t=ZS-99RfZPffxFR" target="_blank" rel="noreferrer" aria-label="TikTok">♪</a>
           </div>
         </section>
       </aside>

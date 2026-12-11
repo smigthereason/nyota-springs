@@ -200,7 +200,7 @@ export default function AccommodationShowcase() {
           return (
             <article className="stay-stack__card" key={card.title} style={style}>
               <div className="stay-stack__image">
-                <PeekWindow className="stay-stack__window" image={card.image} label={`${card.title} at Nyota Springs`} position={card.imagePosition} overscan={1.18} speed={0.24} />
+                <PeekWindow className="stay-stack__window" image={card.image} label={`${card.title} at Nyota Springs`} position={card.imagePosition} />
                 <span className="stay-stack__kicker">{card.kicker}</span>
               </div>
 
@@ -217,7 +217,7 @@ export default function AccommodationShowcase() {
                   ))}
                 </div>
 
-                <Link className="stay-stack__cta" href={card.href}>
+                <Link data-spring="" className="stay-stack__cta" href={card.href}>
                   Discover More
                 </Link>
               </div>
@@ -235,7 +235,7 @@ export default function AccommodationShowcase() {
           {cards.map((card, index) => (
             <article className="stay-collection__card" key={card.title}>
               <Link href={card.href} className="stay-collection__photo" aria-label={`Explore ${card.title}`}>
-                <PeekWindow className="stay-collection__window" image={card.image} label={`${card.title} at Nyota Springs`} position={card.imagePosition} overscan={1.18} speed={0.24} />
+                <PeekWindow className="stay-collection__window" image={card.image} label={`${card.title} at Nyota Springs`} position={card.imagePosition} />
                 <span className="stay-collection__number" aria-hidden="true">0{index + 1}</span>
               </Link>
               <div className="stay-collection__copy">
@@ -243,7 +243,7 @@ export default function AccommodationShowcase() {
                 <h3>{card.title}</h3>
                 <p>{card.summary}</p>
                 <div className="stay-collection__facts">{card.details.slice(0,2).map(detail => <span key={detail.label}>{detail.icon}{detail.label}</span>)}</div>
-                <Link href={card.href} className="stay-collection__link">Explore suite <span aria-hidden="true">→</span></Link>
+                <Link data-spring="" href={card.href} className="stay-collection__link">Explore suite <span aria-hidden="true">→</span></Link>
               </div>
             </article>
           ))}

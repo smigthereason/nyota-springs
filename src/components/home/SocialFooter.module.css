@@ -197,7 +197,6 @@
 }
 
 .socialButtons a:hover {
-  background: #d16b50;
   transform: translateY(-2px);
 }
 
@@ -438,7 +437,7 @@
   .instagramDuplicate { display:flex; }
   .instagramCard { width:clamp(155px,48vw,240px); flex:none; transform:none; }
   .instagramCard + .instagramCard { margin-left:0; }
-  .instagramRail[data-paused="true"] .instagramTrack,.instagramRail:focus-within .instagramTrack,.instagramRail:active .instagramTrack { animation-play-state:paused; }
+  .instagramRail[data-in-view="false"] .instagramTrack,.instagramRail[data-paused="true"] .instagramTrack,.instagramRail:focus-within .instagramTrack,.instagramRail:active .instagramTrack { animation-play-state:paused; }
   .instagramRail[data-paused="true"] { overflow-x:auto; }
   @keyframes instagramLoop { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
 }
@@ -447,4 +446,26 @@
   .instagramRail { overflow-x:auto; }
   .instagramTrack { animation:none; }
   .instagramDuplicate { display:none; }
+}
+
+/* Liquid hover: the existing hover colour rises from the bottom and drains on exit. */
+.socialButtons a { background-color: var(--nyota-button-rest); --nyota-fill: var(--nyota-button-fill); }
+.carouselControls button { --nyota-fill: rgba(255,255,255,.15); }
+.socialButtons a,
+.carouselControls button {
+  background-image: linear-gradient(var(--nyota-fill), var(--nyota-fill));
+  background-size: 100% 0%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transition: background-size .65s cubic-bezier(.42,0,.58,1), color .25s ease, border-color .3s ease, transform .22s ease;
+}
+@media (hover: hover) {
+.socialButtons a:not(:disabled, [aria-disabled="true"]):hover,
+.carouselControls button:not(:disabled, [aria-disabled="true"]):hover { background-size: 100% 100%; }
+}
+.socialButtons a:not(:disabled, [aria-disabled="true"]):focus-visible,
+.carouselControls button:not(:disabled, [aria-disabled="true"]):focus-visible { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+.socialButtons a,
+.carouselControls button { transition: none; }
 }
