@@ -1,32 +1,28 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+// Bundle font assets locally rather than fetching Google Fonts during compilation.
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource-variable/manrope";
+import WeightedScroll from "@/components/layout/WeightedScroll";
 import Header from "@/components/layout/Header";
 import SiteFooter from "@/components/layout/SiteFooter";
 import "./globals.css";
 
-const displayFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sansFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nyotasprings.com"),
+  icons: { icon: "/brand/nyota-logo-cream.png" },
   title: "Nyota Springs | Maasai Mara",
   description: "A quiet safari experience in the Maasai Mara.",
+  openGraph: { siteName: "Nyota Springs", type: "website", images: [process.env.NEXT_PUBLIC_NYOTA_HERO_IMAGE || "https://nyotasprings.com/wp-content/uploads/2026/09/IMG_4470.jpg"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${displayFont.variable} ${sansFont.variable}`}>
+      <body>
+        <WeightedScroll />
         <Header />
         <main>{children}</main>
         <SiteFooter />

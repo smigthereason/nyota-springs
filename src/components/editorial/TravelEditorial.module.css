@@ -1,0 +1,54 @@
+.rateExplorer { display:grid; gap:1.5rem; }
+.filters { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:1rem; align-items:end; padding:clamp(1.2rem,3vw,2rem); background:#eee4d5; border:1px solid #d7c7b5; }
+.filters label { display:grid; gap:.55rem; font-size:.8rem; font-weight:700; }
+.filters select { width:100%; min-width:0; border:1px solid #b9a994; background-color:#fffdf8; color:#342b24; font:inherit; border-radius:var(--nyota-radius,12px); padding:.85rem 2.75rem .85rem 1rem; }
+.seasonNote { display:grid; gap:.35rem; font-size:.84rem; padding:.45rem 0; }
+.reference { font-size:.85rem; color:#624d3c; margin:0; }
+.rateGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.rateCard { display:flex; flex-direction:column; background:#fffaf2; border:1px solid #d8cbbc; min-width:0; }
+.ratePhoto { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.rateCopy { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(1.1rem,2vw,1.6rem); flex:1; }
+.eyebrow { text-transform:uppercase; letter-spacing:.14em; color:#91432d; font-size:.71rem; font-weight:700; margin:0 0 .6rem; }
+.rateCopy h3 { font-size:clamp(1.8rem,2.7vw,2.5rem); margin:0; }
+.rateCopy > p:not(.eyebrow):not(.price):not(.priceUnit) { font-size:.89rem; margin:.55rem 0 1.25rem; }
+.price { font:600 clamp(1.8rem,3vw,2.6rem)/1.05 var(--font-display),Georgia,serif; color:#91432d; margin:auto 0 .2rem; }
+.priceUnit { font-size:.75rem; margin:0 0 1.15rem; color:#624d3c; }
+.rateCopy a { align-self:stretch; gap:.6rem; }
+.seasons,.policyGrid,.activityGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; margin-bottom:1.5rem; }
+.seasons { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; }
+.seasons > div,.policyGrid > article,.activityGrid > article { padding:clamp(1.2rem,3vw,2rem); background:#fffaf2; border:1px solid #d8cbbc; }
+.seasons p { margin:.5rem 0 0; font-size:.85rem; }
+.policyGrid ul { padding-left:1.25rem; }
+.policyGrid a { margin-top:.5rem; }
+.activityGrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.activityGrid h3 { font-size:1.8rem; }
+.rateDetails { border:1px solid #cdbba6; background:#fffaf2; }
+.rateDetails summary { padding:1.15rem 1.5rem; font-weight:700; cursor:pointer; }
+.tableScroll { overflow-x:auto; padding:0 1rem 1rem; }
+.tableScroll table { width:100%; min-width:33rem; border-collapse:collapse; text-align:left; font-size:.88rem; }
+.tableScroll caption { text-align:left; padding:1rem 0; }
+.tableScroll th,.tableScroll td { padding:.9rem .75rem; border-bottom:1px solid #d8cbbc; vertical-align:top; }
+.tableScroll small { display:block; font-weight:400; margin-top:.35rem; }
+.journal { display:grid; gap:clamp(2rem,5vw,4rem); }
+.feature { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); background:#302820; color:#f7f2e9; align-items:center; }
+.featurePhoto { width:100%; height:100%; min-height:20rem; object-fit:cover; display:block; }
+.feature .journalCopy { padding:clamp(1.5rem,4vw,3.5rem); }
+.feature .eyebrow { color:#e6a886; }
+.journalGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3.5rem); }
+.journalStory { min-width:0; border-bottom:1px solid #d3c2ae; }
+.journalPhoto { overflow:hidden; display:block; background:#d7c7b5; }
+.journalPhoto { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+.journalCopy { padding:1.25rem 0 1.8rem; }
+.journalCopy h3 { font-size:clamp(2rem,3.4vw,3rem); margin:.4rem 0 .8rem; }
+.journalCopy p { margin:.5rem 0 1rem; }
+.photoNote { font-size:.72rem; opacity:.85; margin:.4rem 0; }
+.journalCopy details { margin-top:1rem; }
+.journalCopy summary { cursor:pointer; font-weight:700; text-transform:uppercase; font-size:.75rem; letter-spacing:.12em; padding:.7rem 0; }
+.journalCopy details p { white-space:pre-line; }
+@media(max-width:950px) { .rateGrid,.activityGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .filters,.rateGrid,.seasons,.policyGrid,.activityGrid,.journalGrid,.feature { grid-template-columns:1fr; } .featurePhoto { min-height:0; aspect-ratio:16/10; } }
+
+.filters,.rateCard,.seasons > div,.policyGrid > article,.activityGrid > article,.rateDetails,.feature,.journalPhoto,.ratePhoto,.featurePhoto { border-radius:var(--nyota-radius,12px); }
+.rateCard,.feature { overflow:hidden; }
+.featurePhoto { align-self:stretch; min-height:20rem; }
+@media(max-width:650px) { .featurePhoto { min-height:0; height:auto; aspect-ratio:16/10; } }

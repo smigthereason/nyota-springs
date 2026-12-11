@@ -111,7 +111,6 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           {navigationItems.map((item) => (
             <Link key={item.href} href={item.href} onClick={onClose}>
               <span>{item.label}</span>
-              {item.expandable ? <span className="menu-drawer__chevron">⌄</span> : null}
             </Link>
           ))}
         </nav>

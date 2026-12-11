@@ -1,0 +1,18 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { kenyaToday, validDate, validStay, nextDay, guestCount } from "../src/data/enquiry.ts";
+import { navigationItems } from "../src/data/navigation.ts";
+import { suiteOptions } from "../src/data/visitor.ts";
+import { media } from "../src/data/media.ts";
+test("Kenya date is used around UTC midnight",()=>assert.equal(kenyaToday(new Date("2026-12-09T21:05:00Z")),"2026-12-10"));
+test("invalid and impossible dates fail",()=>{assert.equal(validDate("2026-02-30"),false);assert.equal(validDate("2026-13-01"),false);assert.equal(validDate("2026-1-01"),false);assert.equal(validDate("2028-02-29"),true);});
+test("stay date boundaries",()=>{assert.equal(validStay("2026-12-09","2026-12-12","2026-12-10"),false);assert.equal(validStay("2026-12-10","2026-12-10","2026-12-10"),false);assert.equal(validStay("2026-12-10","2026-12-11","2026-12-10"),true);});
+test("next day handles month and year transitions",()=>{assert.equal(nextDay("2026-12-31"),"2027-01-01");assert.equal(nextDay("2028-02-28"),"2028-02-29");});
+test("guest query cannot set invalid counts",()=>{for(const n of ["-1","Infinity","101","2.5","x"])assert.equal(guestCount(n,2,1),2);assert.equal(guestCount("3",2,1),3);assert.equal(guestCount("0",1,0),0);});
+test("all nine navigation routes exist",()=>{assert.equal(navigationItems.length,9);for(const {href} of navigationItems)assert.ok(existsSync(join("src/app",href,"page.tsx")),href);});
+test("static internal links resolve to pages and target anchors",()=>{const scan=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?scan(join(dir,e.name)):[join(dir,e.name)]);const files=scan("src").filter(p=>p.endsWith(".tsx"));for(const file of files){const contents=readFileSync(file,"utf8");for(const match of contents.matchAll(/(?:href=|href:\s*)"(\/[a-z][^" ]*)"/g)){const [route,anchor]=match[1].split("#");assert.ok(existsSync(join("src/app",route,"page.tsx")),`${file}: ${route}`);if(anchor)assert.ok(files.some(p=>readFileSync(p,"utf8").includes(`"${anchor}"`)),`${file}: ${anchor}`);}}});
+test("suite selections match the accommodation catalogue",()=>{const content=readFileSync("src/components/accommodation/AccommodationStory.tsx","utf8");for(const option of suiteOptions)assert.ok(content.includes(`title: "${option}"`));});
+test("public media defaults and rate sheet are defined",()=>{for(const key of ["hero","standard","superior","executive","family","camp","rates","gallery"])assert.ok(media[key]);assert.match(media.rates,/\.pdf$/);});
+test("legacy media template contains no duplicate keys",()=>{const keys=[...readFileSync("docs/nyota-media.env.example","utf8").matchAll(/^([A-Z_0-9]+)=/gm)].map(m=>m[1]);assert.equal(keys.length,new Set(keys).size);});

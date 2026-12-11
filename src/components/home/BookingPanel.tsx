@@ -1,21 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useMemo, useState } from "react";
-
-function formatDateInput(date: Date) {
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, "0");
-  const day = `${date.getDate()}`.padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function addDays(dateString: string, days: number) {
-  if (!dateString) return "";
-  const date = new Date(`${dateString}T00:00:00`);
-  date.setDate(date.getDate() + days);
-  return formatDateInput(date);
-}
+import { FormEvent, useState } from "react";
+import { kenyaToday, nextDay, validStay } from "@/data/enquiry";
 
 function Counter({
   label,
@@ -40,13 +27,27 @@ function Counter({
         <span>{value}</span>
         <button
           type="button"
-          onClick={() => onChange(value + 1)}
+          onClick={() => onChange(Math.min(100, value + 1))}
           aria-label={`Increase ${label.toLowerCase()}`}
         >
           +
         </button>
       </div>
     </div>
+  );
+}
+
+function DateField({ label, value, min, onChange }: { label: string; value: string; min: string; onChange: (value: string) => void }) {
+  const display = value ? value.split("-").reverse().join("/") : "dd/mm/yyyy";
+  return (
+    <label className="hero-booking__field">
+      <span className="hero-booking__label">{label}</span>
+      <span className="hero-booking__date-shell">
+        <span className="hero-booking__date-display" aria-hidden="true">{display}</span>
+        <svg className="hero-booking__calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+        <input className="hero-booking__date" type="date" min={min} value={value} onChange={event => onChange(event.target.value)} required aria-label={`${label} date`} />
+      </span>
+    </label>
   );
 }
 
@@ -57,8 +58,8 @@ export default function BookingPanel() {
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
 
-  const today = useMemo(() => formatDateInput(new Date()), []);
-  const minCheckOut = checkIn ? addDays(checkIn, 1) : today;
+  const today = kenyaToday();
+  const minCheckOut = nextDay(checkIn) || nextDay(today);
 
   const handleCheckIn = (value: string) => {
     setCheckIn(value);
@@ -70,6 +71,7 @@ export default function BookingPanel() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!validStay(checkIn, checkOut, today)) return;
 
     const params = new URLSearchParams({
       checkIn,
@@ -78,42 +80,19 @@ export default function BookingPanel() {
       children: `${children}`,
     });
 
-    router.push(`/plan-your-stay?${params.toString()}`);
+    router.push(`/plan-your-stay?${params.toString()}#enquiry`);
   };
 
   return (
     <form className="hero-booking" aria-label="Reservation search" onSubmit={handleSubmit}>
-      <label className="hero-booking__field">
-        <span className="hero-booking__label">Check In</span>
-        <input
-          className="hero-booking__date"
-          type="date"
-          min={today}
-          value={checkIn}
-          onChange={(event) => handleCheckIn(event.target.value)}
-          required
-          aria-label="Check in date"
-        />
-      </label>
-
-      <label className="hero-booking__field">
-        <span className="hero-booking__label">Check Out</span>
-        <input
-          className="hero-booking__date"
-          type="date"
-          min={minCheckOut}
-          value={checkOut}
-          onChange={(event) => setCheckOut(event.target.value)}
-          required
-          aria-label="Check out date"
-        />
-      </label>
+      <DateField label="Check In" value={checkIn} min={today} onChange={handleCheckIn} />
+      <DateField label="Check Out" value={checkOut} min={minCheckOut} onChange={setCheckOut} />
 
       <Counter label="Adult" value={adults} onChange={setAdults} />
       <Counter label="Child" value={children} onChange={setChildren} />
 
       <div className="hero-booking__action">
-        <button type="submit">Check Now</button>
+        <button type="submit">Enquire</button>
       </div>
     </form>
   );

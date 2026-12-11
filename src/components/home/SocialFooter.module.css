@@ -419,3 +419,32 @@
     transition: none;
   }
 }
+
+/* Two identical groups create an exact seamless mobile loop; desktop keeps its fan layout. */
+.carouselControls { display:none; }
+.instagramRail { display:block; overflow:visible; }
+.instagramTrack,.instagramGroup { width:100%; }
+.instagramGroup { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; }
+.instagramDuplicate { display:none; }
+.instagramCard { border-radius:var(--nyota-radius,12px); }
+.instagramImage { position:absolute; inset:0; border-radius:inherit; }
+@media(max-width:760px) {
+  .instagram { padding:3.5rem 0 3rem; }
+  .carouselControls { display:flex; justify-content:center; margin-top:1.25rem; }
+  .carouselControls button { background:transparent; border:1px solid #b8b1a8; color:#f3efe6; border-radius:12px; padding:.55rem .9rem; min-height:44px; font-size:.75rem; cursor:pointer; }
+  .instagramRail { width:100%; overflow:hidden; padding:1.5rem 0 2rem; margin-top:1rem; }
+  .instagramTrack { display:flex; width:max-content; animation:instagramLoop 32s linear infinite; }
+  .instagramGroup { display:flex; flex:none; width:max-content; gap:14px; padding-right:14px; }
+  .instagramDuplicate { display:flex; }
+  .instagramCard { width:clamp(155px,48vw,240px); flex:none; transform:none; }
+  .instagramCard + .instagramCard { margin-left:0; }
+  .instagramRail[data-paused="true"] .instagramTrack,.instagramRail:focus-within .instagramTrack,.instagramRail:active .instagramTrack { animation-play-state:paused; }
+  .instagramRail[data-paused="true"] { overflow-x:auto; }
+  @keyframes instagramLoop { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce) {
+  .carouselControls { display:none; }
+  .instagramRail { overflow-x:auto; }
+  .instagramTrack { animation:none; }
+  .instagramDuplicate { display:none; }
+}

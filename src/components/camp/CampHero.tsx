@@ -1,8 +1,8 @@
 import BookingPanel from "@/components/home/BookingPanel";
 import styles from "./CampPage.module.css";
 
-const fallbackCampImage =
-  "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
+import HeroVideo from "@/components/media/HeroVideo";
+import heroFilms from "@/data/hero-films.json";
 
 function StarOrnament() {
   return (
@@ -19,18 +19,11 @@ function StarOrnament() {
 }
 
 export default function CampHero() {
-  const image =
-    process.env.NEXT_PUBLIC_NYOTA_CAMP_HERO_IMAGE ||
-    process.env.NEXT_PUBLIC_NYOTA_HERO_IMAGE ||
-    fallbackCampImage;
-
   return (
     <section className={styles.hero} aria-labelledby="camp-hero-title">
-      <div
-        className={styles.heroMedia}
-        style={{ backgroundImage: `url("${image}")` }}
-        aria-hidden="true"
-      />
+      <div className={styles.heroFilmFrame}>
+        <HeroVideo film={{ ...heroFilms.camp, poster: "/camp-gallery/outside-tent-poster.jpg" }} className={styles.heroMedia} />
+      </div>
       <div className={styles.heroOverlay} aria-hidden="true" />
 
       <div className={styles.heroContent}>

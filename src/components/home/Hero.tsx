@@ -1,7 +1,7 @@
 import BookingPanel from "./BookingPanel";
 
-const fallbackHeroImage =
-  "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
+import HeroVideo from "@/components/media/HeroVideo";
+import heroFilms from "@/data/hero-films.json";
 
 function StarOrnament() {
   return (
@@ -21,21 +21,15 @@ function StarOrnament() {
 }
 
 export default function Hero() {
-  const heroImage = process.env.NEXT_PUBLIC_NYOTA_HERO_IMAGE;
-
   return (
     <section className="hero" id="top" aria-labelledby="hero-heading">
-      <div
-        className="hero__media"
-        style={{ backgroundImage: `url("${heroImage}")` }}
-        aria-hidden="true"
-      />
+      <HeroVideo film={heroFilms.home} className="hero__media" />
       <div className="hero__overlay" aria-hidden="true" />
 
       <div className="hero__center">
         <StarOrnament />
         <h1 id="hero-heading" className="hero__title">
-          A Quiet Safari Experience In<br />
+          A Quiet Safari Experience In<br />{" "}
           The Maasai Mara.
         </h1>
         <p className="hero__summary">

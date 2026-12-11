@@ -2,8 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import PeekWindow from "./PeekWindow";
 
-const fallbackAboutImage =
-  "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
+import { media } from "@/data/media";
 
 type IconProps = { children: ReactNode };
 
@@ -110,9 +109,9 @@ function BrandOrnament() {
 
 export default function AboutSection() {
   const softWindowImage =
-    process.env.NEXT_PUBLIC_NYOTA_ABOUT_IMAGE_SOFT;
+    media.aboutSoft;
   const archWindowImage =
-    process.env.NEXT_PUBLIC_NYOTA_ABOUT_IMAGE_ARCH;
+    media.aboutArch;
 
   return (
     <section className="about-metroluxe" id="about" aria-labelledby="about-heading">
@@ -123,7 +122,8 @@ export default function AboutSection() {
           </div>
 
           <div className="about-metroluxe__copy">
-            <h2 id="about-heading">Welcome to Nyota Springs<br />Maasai Mara</h2>
+            <p className="about-metroluxe__eyebrow">Siana · Maasai Mara, Kenya</p>
+            <h2 id="about-heading">Welcome to Nyota Springs<span className="about-metroluxe__location">Maasai Mara</span></h2>
             <p>
               Set within the Siana area of the Maasai Mara, Nyota Springs sits on 100 acres of
               private land where grassland, woodland and the Olmeirui River come together beneath
@@ -132,20 +132,15 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <svg className="about-metroluxe__trail" viewBox="0 0 330 420" aria-hidden="true">
-          <path d="M265 5c-59 12-35 83-38 132-3 50-27 63-57 45-36-22-63-18-84 15-29 45-28 107-20 167" />
-          <path d="m57 350 10 15 10-15" />
-        </svg>
-
         <div className="about-metroluxe__showcase">
           <div className="about-metroluxe__stats" aria-label="Nyota Springs at a glance">
             <div className="about-metroluxe__stat">
-              <strong>100 <span>+</span></strong>
+              <strong>100</strong>
               <p>Private Acres</p>
             </div>
             <div className="about-metroluxe__stat">
-              <strong>8</strong>
-              <p>Intimate Tents</p>
+              <strong>4</strong>
+              <p>Suite Categories</p>
             </div>
           </div>
 
@@ -162,8 +157,8 @@ export default function AboutSection() {
 
           <div className="about-metroluxe__more-wrap">
             <Link href="/the-camp" className="about-metroluxe__more">
-              <span aria-hidden="true">↗</span>
-              <strong>More About</strong>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+              <strong>More about the camp</strong>
             </Link>
           </div>
         </div>

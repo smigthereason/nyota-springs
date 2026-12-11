@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import PeekWindow from "./PeekWindow";
 
-const fallbackStayImage =
-  "https://nyotasprings.com/wp-content/uploads/2026/04/Home_game-drives-NY-916x1024.jpg";
+import PeekWindow from "./PeekWindow";
+import { media } from "@/data/media";
 
 type DetailIconProps = {
   children: ReactNode;
@@ -36,6 +35,15 @@ const icons = {
       <path d="M15 13V8h10v5" />
     </DetailIcon>
   ),
+  bed: (
+    <DetailIcon>
+      <path d="M5 27h30" />
+      <path d="M7 27V14M33 27V18" />
+      <path d="M7 18h26v9H7z" />
+      <path d="M10 18v-5h9c3 0 5 2 5 5" />
+      <path d="M8 27v6M32 27v6" />
+    </DetailIcon>
+  ),
   river: (
     <DetailIcon>
       <path d="M4 15c5-4 9-4 14 0s9 4 14 0" />
@@ -44,36 +52,27 @@ const icons = {
       <path d="M30 8c-4 1-7 3-9 7" />
     </DetailIcon>
   ),
+  shower: (
+    <DetailIcon>
+      <path d="M10 14c0-5 3-8 8-8 4 0 7 2 8 6" />
+      <path d="M24 12h7" />
+      <path d="M27 17v2M22 17v2M32 17v2M24 23v2M29 23v2M19 23v2" />
+      <path d="M8 34h24" />
+    </DetailIcon>
+  ),
+  lounge: (
+    <DetailIcon>
+      <path d="M7 25v-6c0-3 2-5 5-5h16c3 0 5 2 5 5v6" />
+      <path d="M5 25h30v8H5z" />
+      <path d="M10 25v-4M30 25v-4" />
+    </DetailIcon>
+  ),
   access: (
     <DetailIcon>
       <circle cx="17" cy="8.5" r="3.5" />
       <path d="M17 14v9h8l4.5 9" />
       <path d="M17 18h9" />
       <path d="M13.5 21a8.5 8.5 0 1 0 10.5 11" />
-    </DetailIcon>
-  ),
-  group: (
-    <DetailIcon>
-      <circle cx="13" cy="13" r="4" />
-      <circle cx="27" cy="13" r="4" />
-      <path d="M5 31c.5-7 3-11 8-11 3 0 5.2 1.4 6.8 4" />
-      <path d="M35 31c-.5-7-3-11-8-11-3 0-5.2 1.4-6.8 4" />
-    </DetailIcon>
-  ),
-  airstrip: (
-    <DetailIcon>
-      <path d="M5 23 35 12" />
-      <path d="m19 18-5-9 3-1 8 8" />
-      <path d="m25 16 8 5-3 1-10-3" />
-      <path d="M7 31h26" />
-    </DetailIcon>
-  ),
-  kitchen: (
-    <DetailIcon>
-      <path d="M7 8v10c0 3 2 5 5 5v10" />
-      <path d="M12 8v10" />
-      <path d="M17 8v10c0 3-2 5-5 5" />
-      <path d="M28 8c4 5 5 10 2 15v10" />
     </DetailIcon>
   ),
 };
@@ -112,90 +111,78 @@ function BrandOrnament() {
 }
 
 export default function AccommodationShowcase() {
-  const familyImage =
-    process.env.NEXT_PUBLIC_NYOTA_FAMILY_SUITE_IMAGE ||
-    process.env.NEXT_PUBLIC_NYOTA_ABOUT_IMAGE ||
-    fallbackStayImage;
   const standardImage =
-    process.env.NEXT_PUBLIC_NYOTA_STANDARD_SUITE_IMAGE ||
-    process.env.NEXT_PUBLIC_NYOTA_HERO_IMAGE ||
-    fallbackStayImage;
-  const privateCampImage =
-    process.env.NEXT_PUBLIC_NYOTA_PRIVATE_CAMP_IMAGE ||
-    process.env.NEXT_PUBLIC_NYOTA_ABOUT_IMAGE ||
-    fallbackStayImage;
+    media.standard;
+  const superiorImage =
+    media.superior;
+  const executiveImage =
+    media.executive;
+  const familyImage =
+    media.family;
 
   const cards: StayCard[] = [
     {
-      kicker: "Family stay",
-      title: "Family Suite",
+      kicker: "Single or double",
+      title: "Standard Safari Suite",
       summary:
-        "A considered suite for families, with the Mara close enough to remain part of every quiet moment.",
-      image: familyImage,
-      href: "/accommodation",
-      imagePosition: "center 54%",
-      details: [
-        { label: "Up to 4 Guests", icon: icons.guests },
-        { label: "Private Deck", icon: icons.deck },
-        { label: "River Outlook", icon: icons.river },
-        { label: "Accessible", icon: icons.access },
-      ],
-    },
-    {
-      kicker: "Intimate stay",
-      title: "Standard Suite",
-      summary:
-        "Canvas, calm and an open deck facing the landscape — designed to keep the outside world close.",
+        "One Super King Bed, an ensuite bathroom and a private deck, with select suites positioned riverfront.",
       image: standardImage,
-      href: "/accommodation",
+      href: "/accommodation#standard-safari-suite",
       imagePosition: "center 48%",
       details: [
-        { label: "Private Suite", icon: icons.guests },
-        { label: "Open Deck", icon: icons.deck },
-        { label: "Mara Setting", icon: icons.river },
-        { label: "Accessible", icon: icons.access },
+        { label: "1 Super King Bed", icon: icons.bed },
+        { label: "Single or Double", icon: icons.guests },
+        { label: "Private Deck", icon: icons.deck },
+        { label: "Select Riverfront", icon: icons.river },
       ],
     },
     {
-      kicker: "Exclusive use",
-      title: "Private Camp Stay",
+      kicker: "Up to three guests",
+      title: "Superior Suite",
       summary:
-        "For groups and special stays, Nyota Springs can be experienced on a fully private basis by arrangement.",
-      image: privateCampImage,
-      href: "/plan-your-stay",
-      imagePosition: "center 44%",
+        "One Super King Bed plus one Single Bed, with an ensuite bathroom, private deck and select riverfront deck settings.",
+      image: superiorImage,
+      href: "/accommodation#superior-suite",
+      imagePosition: "center 48%",
       details: [
-        { label: "Full Camp Hire", icon: icons.group },
-        { label: "Group Stays", icon: icons.guests },
-        { label: "Siana Airstrip", icon: icons.airstrip },
-        { label: "Accessible", icon: icons.access },
+        { label: "King + Single", icon: icons.bed },
+        { label: "Up to 3 Guests", icon: icons.guests },
+        { label: "Private Deck", icon: icons.deck },
+        { label: "Select Riverfront", icon: icons.river },
+      ],
+    },
+    {
+      kicker: "Extra space",
+      title: "Executive Suite",
+      summary:
+        "An XL suite for up to three guests with a private lounge, private deck and both indoor and outdoor showers.",
+      image: executiveImage,
+      href: "/accommodation#executive-suite",
+      imagePosition: "center 48%",
+      details: [
+        { label: "King + Single", icon: icons.bed },
+        { label: "Private Lounge", icon: icons.lounge },
+        { label: "Indoor + Outdoor Shower", icon: icons.shower },
+        { label: "Up to 3 Guests", icon: icons.guests },
+      ],
+    },
+    {
+      kicker: "Made for families",
+      title: "Superior Family Suite",
+      summary:
+        "Two separate bedrooms and a living room, with one Super King Bed, two Singles, an ensuite bathroom and private deck.",
+      image: familyImage,
+      href: "/accommodation#superior-family-suite",
+      imagePosition: "center 50%",
+      details: [
+        { label: "Up to 4 Guests", icon: icons.guests },
+        { label: "2 Bedrooms", icon: icons.bed },
+        { label: "Living Room", icon: icons.lounge },
+        { label: "Accessible Property", icon: icons.access },
       ],
     },
   ];
 
-  const peekCards = [
-    {
-      title: "Family Suite",
-      meta: "Made for families",
-      href: "/accommodation",
-      image: familyImage,
-      position: "center 55%",
-    },
-    {
-      title: "Standard Suite",
-      meta: "Quiet by design",
-      href: "/accommodation",
-      image: standardImage,
-      position: "center 48%",
-    },
-    {
-      title: "Private Camp",
-      meta: "Exclusive use",
-      href: "/plan-your-stay",
-      image: privateCampImage,
-      position: "center 44%",
-    },
-  ];
 
   return (
     <section className="stay-showcase" id="accommodation" aria-labelledby="stay-showcase-title">
@@ -207,18 +194,13 @@ export default function AccommodationShowcase() {
       <div className="stay-stack" aria-label="Nyota Springs accommodation options">
         {cards.map((card, index) => {
           const style = {
-            "--stay-image": `url("${card.image}")`,
-            "--stay-image-position": card.imagePosition,
             "--stack-index": `${index}`,
           } as CSSProperties;
 
           return (
             <article className="stay-stack__card" key={card.title} style={style}>
-              <div
-                className="stay-stack__image"
-                role="img"
-                aria-label={`${card.title} at Nyota Springs`}
-              >
+              <div className="stay-stack__image">
+                <PeekWindow className="stay-stack__window" image={card.image} label={`${card.title} at Nyota Springs`} position={card.imagePosition} overscan={1.18} speed={0.24} />
                 <span className="stay-stack__kicker">{card.kicker}</span>
               </div>
 
@@ -244,44 +226,28 @@ export default function AccommodationShowcase() {
         })}
       </div>
 
-      <div className="stay-peek-grid" aria-label="Explore Nyota Springs stays">
-        {peekCards.map((card) => {
-          const cardStyle = {
-            position: "relative",
-            overflow: "hidden",
-          } as CSSProperties;
-
-          return (
-            <Link
-              className="stay-peek"
-              href={card.href}
-              style={cardStyle}
-              key={card.title}
-            >
-              <PeekWindow
-                className="stay-peek__parallax"
-                image={card.image}
-                label={`${card.title} at Nyota Springs`}
-                speed={0.5}
-                overscan={1.65}
-                position={card.position}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                }}
-              />
-              <span className="stay-peek__shade" aria-hidden="true" />
-              <span className="stay-peek__copy">
-                <strong>{card.title}</strong>
-                <span>
-                  {card.meta} <i aria-hidden="true">→</i>
-                </span>
-              </span>
-            </Link>
-          );
-        })}
+      <div className="stay-collection" aria-labelledby="stay-collection-title">
+        <div className="stay-collection__heading">
+          <p>Four ways to stay</p>
+          <h2 id="stay-collection-title">Find your own corner of the Mara.</h2>
+        </div>
+        <div className="stay-collection__grid">
+          {cards.map((card, index) => (
+            <article className="stay-collection__card" key={card.title}>
+              <Link href={card.href} className="stay-collection__photo" aria-label={`Explore ${card.title}`}>
+                <PeekWindow className="stay-collection__window" image={card.image} label={`${card.title} at Nyota Springs`} position={card.imagePosition} overscan={1.18} speed={0.24} />
+                <span className="stay-collection__number" aria-hidden="true">0{index + 1}</span>
+              </Link>
+              <div className="stay-collection__copy">
+                <p className="stay-collection__kicker">{card.kicker}</p>
+                <h3>{card.title}</h3>
+                <p>{card.summary}</p>
+                <div className="stay-collection__facts">{card.details.slice(0,2).map(detail => <span key={detail.label}>{detail.icon}{detail.label}</span>)}</div>
+                <Link href={card.href} className="stay-collection__link">Explore suite <span aria-hidden="true">→</span></Link>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

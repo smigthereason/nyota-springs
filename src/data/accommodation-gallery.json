@@ -1,0 +1,90 @@
+{
+  "standard": {
+    "path": "/accommodation-gallery/IMG_2934.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/1d8a072ac00ea72e8db281af-d388b1435a24f158.jpg",
+    "category": "double-room",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "d388b1435a24f158b798a38484574a303f1bf15716c2e08888a4c6c8ea3d09fb"
+  },
+  "standardSecondary": {
+    "path": "/accommodation-gallery/IMG_3043-scaled.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/aaab8ebe3a1101d079147fc9-94f541a6bb82205f.jpg",
+    "category": "double-room",
+    "width": 1707,
+    "height": 2560,
+    "sha256": "94f541a6bb82205f9e729e3b3c0b03d4cd6341efafdab9259948daeee582f6ff"
+  },
+  "superior": {
+    "path": "/accommodation-gallery/IMG_3335.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/49e1cf8b6427fb1f76e2ed20-97097d4287549c90.jpg",
+    "category": "twin-room",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "97097d4287549c906819671e07b90bc01f669adbd726f5f3d672e74bf16257a4"
+  },
+  "superiorSecondary": {
+    "path": "/accommodation-gallery/IMG_3471-scaled.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/d7c2874740c7c65e4cb677c7-79f6282a3b63d232.jpg",
+    "category": "twin-room",
+    "width": 1707,
+    "height": 2560,
+    "sha256": "79f6282a3b63d232c7fc8ea219f4fd2d56bc3634fc3124c1bc29099d3a6b1e56"
+  },
+  "executive": {
+    "path": "/accommodation-gallery/IMG_4178.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/2758552ec1edc093906ad0db-00139e1ac3522071.jpg",
+    "category": "executive-room",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "00139e1ac352207166ecd4fe23632964dddaff17fa844a20bcb7f6b033ab1857"
+  },
+  "executiveSecondary": {
+    "path": "/accommodation-gallery/IMG_4338-scaled.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/20fc2950aec040de2d5b42be-b0b02de3cafffad3.jpg",
+    "category": "executive-room",
+    "width": 1707,
+    "height": 2560,
+    "sha256": "b0b02de3cafffad322a08f798209618beffdd944014813b6836b85591836738f"
+  },
+  "family": {
+    "path": "/accommodation-gallery/IMG_3545-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/939018aa77508043211e7c03-169cc9c3fd214cb7.jpg",
+    "category": "family-tent-two",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "169cc9c3fd214cb743f21430bc3de7b5d600473764288befec09a01a447408ac"
+  },
+  "familySecondary": {
+    "path": "/accommodation-gallery/IMG_3632-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/fba261e575f25004f76e9625-eccb94bcae6b58b5.jpg",
+    "category": "family-tent-two",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "eccb94bcae6b58b587be60263724ac059d09d38f5dc5b4fa159345326e96cde3"
+  },
+  "ambience": {
+    "path": "/accommodation-gallery/IMG_3521-HDR.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/4a75dbe9a389cf2bf42d5d28-f712a37b02a181e0.jpg",
+    "category": "family-tent-two",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "f712a37b02a181e01bf95e8c4ba848cc59a022dd3309b9d34e9f56117fa0fa06"
+  },
+  "fullExperience": {
+    "path": "/accommodation-gallery/IMG_3173.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/58c3eadd32a3a126c6d989ed-61ebcf7e3d6e7959.jpg",
+    "category": "outside-lunch",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "61ebcf7e3d6e79596c806adb452d4a6bbfb5a0741228705eb4b591a1ffef60ec"
+  },
+  "privateRetreat": {
+    "path": "/accommodation-gallery/IMG_4259.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/815c4fa92b1732ad1c000ebb-6a0ed48a869a1b95.jpg",
+    "category": "executive-room",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "6a0ed48a869a1b958283a1e55d0308d42659bb1d991558e4499a5b0c6b3f54a3"
+  }
+}

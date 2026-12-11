@@ -1,0 +1,50 @@
+{
+  "giraffes": {
+    "image": "/journal-original/giraffes.jpg",
+    "alt": "Original journal photograph: giraffes that walk through camp",
+    "originalUrl": "https://nyotasprings.com/wp-content/uploads/2026/03/sofia-zubiria-UqB0TfIdqNE-unsplash.jpg",
+    "paragraphs": [
+      "Elands, waterbucks, bushbucks — and the giraffes that appear, unhurried, between the tents. On the animals that have made the property their own."
+    ]
+  },
+  "river": {
+    "image": "/journal-original/river.jpg",
+    "alt": "Original journal photograph: olmeirui river sounds like",
+    "originalUrl": "https://nyotasprings.com/wp-content/uploads/2026/03/03MARA-IM0003-mara-talek-1920.jpg",
+    "paragraphs": [
+      "The river that winds around the property is not the same river at dawn as it is at midday or midnight. A guide’s observation on water, sound, and time."
+    ]
+  },
+  "honey": {
+    "image": "/journal-original/honey.jpg",
+    "alt": "Original journal photograph: honey from the paperbark trees",
+    "originalUrl": "https://nyotasprings.com/wp-content/uploads/2026/03/dmytro-glazunov-Yi79hzEJs98-unsplash.jpg",
+    "paragraphs": [
+      "The bees that live among the acacia and paperbark trees on the property produce honey that finds its way into the camp kitchen. On the source, and what it tastes like."
+    ]
+  },
+  "migration": {
+    "image": "/journal-original/migration.jpg",
+    "alt": "Original journal photograph: migration looks like from siana",
+    "originalUrl": "https://nyotasprings.com/wp-content/uploads/2026/03/harshil-gudka-aKcVSSDotgo-unsplash.jpg",
+    "paragraphs": [
+      "The great migration passes through the wider Mara ecosystem. What reaches Siana, when, and what to expect — without the crowds of the main reserve crossings."
+    ]
+  },
+  "eagle": {
+    "image": "/journal-original/eagle.jpg",
+    "alt": "Original journal photograph: martial eagle",
+    "originalUrl": "https://nyotasprings.com/wp-content/uploads/2026/03/martial-eagle.jpg",
+    "paragraphs": [
+      "Africa’s largest eagle has nested within the property for as long as the land has been under observation. A guide’s notes on its habits and territory."
+    ]
+  },
+  "elephants": {
+    "image": "/journal-original/elephants.jpg",
+    "alt": "Original journal photograph: elephant corridor after dark",
+    "originalUrl": "https://nyotasprings.com/wp-content/uploads/2026/03/samuel-mwamburi-3glymLh0T8E-unsplash.jpg",
+    "paragraphs": [
+      "During the dry months the corridor alongside the property becomes active after sunset. This is what the guides listen for on still evenings."
+    ]
+  }
+}

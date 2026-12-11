@@ -1,0 +1,18 @@
+{
+  "landscape": {
+    "path": "/camp-gallery/IMG_3791.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/647ad88f8f7c5416bd04f74f-4cf3265e034151a9.jpg",
+    "filename": "IMG_3791.jpg",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "4cf3265e034151a93f0c40790d113c1a298c5e332e5cd17800e1ebe86b913559"
+  },
+  "woodland": {
+    "path": "/camp-gallery/IMG_3134.jpg",
+    "galleryUrl": "https://gallery.nyotasprings.com/media-delivery/photos-hd/35535d6be9739d019299b367-cb26b222ab2fbdbf.jpg",
+    "filename": "IMG_3134.jpg",
+    "width": 1920,
+    "height": 1280,
+    "sha256": "cb26b222ab2fbdbf908413576740ba8e039fbd5c3f20535b67083e3d7110074c"
+  }
+}
