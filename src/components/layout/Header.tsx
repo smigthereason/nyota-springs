@@ -77,13 +77,13 @@ export default function Header() {
         <div className="site-header__utility-row">
           <div className="site-header__left">
             <div className="site-header__socials" aria-label="Social media">
-              <a href="https://www.instagram.com/nyotasprings?igsi=MXIwMXEzamxkOGZyMw%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <a data-spring="" href="https://www.instagram.com/nyotasprings?igsi=MXIwMXEzamxkOGZyMw%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram">
                 <InstagramIcon />
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61590091120423" target="_blank" rel="noreferrer" aria-label="Facebook">
+              <a data-spring="" href="https://www.facebook.com/profile.php?id=61590091120423" target="_blank" rel="noreferrer" aria-label="Facebook">
                 <FacebookIcon />
               </a>
-              <a href="https://www.tiktok.com/@nyotaspringscampmara?_r=1&_t=ZS-99RfZPffxFR" target="_blank" rel="noreferrer" aria-label="TikTok">
+              <a data-spring="" href="https://www.tiktok.com/@nyotaspringscampmara?_r=1&_t=ZS-99RfZPffxFR" target="_blank" rel="noreferrer" aria-label="TikTok">
                 <TikTokIcon />
               </a>
             </div>
@@ -105,7 +105,7 @@ export default function Header() {
           </Link>
 
           <div className="site-header__actions">
-            <Link href="/plan-your-stay" className="site-header__reserve">
+            <Link data-spring="" href="/plan-your-stay" className="site-header__reserve">
               Reservation
             </Link>
 

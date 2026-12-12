@@ -161,6 +161,7 @@ export default function SocialFooter() {
               <img
                 className={styles.logo}
                 src="/brand/nyota-logo-cream.png"
+              width={740} height={156} loading="lazy" decoding="async"
                 alt="Nyota Springs Maasai Mara"
               />
             </Link>
@@ -171,13 +172,13 @@ export default function SocialFooter() {
             </p>
 
             <div className={styles.socialButtons} aria-label="Nyota Springs social media">
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram">
+              <a data-spring="" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram">
                 <InstagramIcon className={styles.socialIcon} />
               </a>
-              <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook">
+              <a data-spring="" href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook">
                 <FacebookIcon className={styles.socialIcon} />
               </a>
-              <a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="TikTok">
+              <a data-spring="" href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="TikTok">
                 <TikTokIcon className={styles.socialIcon} />
               </a>
             </div>

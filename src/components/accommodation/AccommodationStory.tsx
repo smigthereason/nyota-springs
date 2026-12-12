@@ -161,7 +161,7 @@ export default function AccommodationStory() {
                     ))}
                   </dl>
 
-                  <Link href={`/plan-your-stay?suite=${encodeURIComponent(room.title)}#enquiry`} className={styles.textLink}>
+                  <Link data-spring="" href={`/plan-your-stay?suite=${encodeURIComponent(room.title)}#enquiry`} className={styles.textLink}>
                     Enquire about this suite <Arrow />
                   </Link>
                 </div>
@@ -171,16 +171,12 @@ export default function AccommodationStory() {
                     className={styles.roomMainWindow}
                     image={room.landscapeImage}
                     label={`${room.title} at Nyota Springs`}
-                    speed={0.26}
-                    overscan={1.16}
                     position={room.primaryPosition}
                   />
                   <PeekWindow
                     className={styles.roomDetailWindow}
                     image={room.portraitImage}
                     label={`${room.title} detail at Nyota Springs`}
-                    speed={0.12}
-                    overscan={1.12}
                     position={room.secondaryPosition}
                     style={{ "--peek-fit": "cover" } as CSSProperties}
                   />
@@ -200,7 +196,7 @@ export default function AccommodationStory() {
 
           <div className={styles.stayModesGrid}>
             <article>
-              <PeekWindow className={styles.modePhoto} image={accommodationImages.fullExperience.path} label="Outdoor dining at Nyota Springs" speed={0.2} overscan={1.14} />
+              <PeekWindow className={styles.modePhoto} image={accommodationImages.fullExperience.path} label="Outdoor dining at Nyota Springs" />
               <div className={styles.modeCopy}>
                 <span>01 · Full board</span>
                 <h3>The Full Experience</h3>
@@ -209,11 +205,11 @@ export default function AccommodationStory() {
                   riverside restaurant, plus afternoon tea, campfire nibbles, filtered water and hot
                   beverages.
                 </p>
-                <Link className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[0])}#enquiry`}>Enquire about full board <Arrow /></Link>
+                <Link data-spring="" className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[0])}#enquiry`}>Enquire about full board <Arrow /></Link>
               </div>
             </article>
             <article>
-              <PeekWindow className={styles.modePhoto} image={accommodationImages.privateRetreat.path} label="Private suite lounge at Nyota Springs" speed={0.2} overscan={1.14} />
+              <PeekWindow className={styles.modePhoto} image={accommodationImages.privateRetreat.path} label="Private suite lounge at Nyota Springs" />
               <div className={styles.modeCopy}>
                 <span>02 · Private stay</span>
                 <h3>The Private Retreat</h3>
@@ -221,7 +217,7 @@ export default function AccommodationStory() {
                   An in-suite kitchenette with a private chef available on request and an in-room bar
                   stocked on arrival. Bar drinks are charged separately.
                 </p>
-                <Link className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[1])}#enquiry`}>Enquire about a private retreat <Arrow /></Link>
+                <Link data-spring="" className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[1])}#enquiry`}>Enquire about a private retreat <Arrow /></Link>
               </div>
             </article>
           </div>
@@ -233,8 +229,6 @@ export default function AccommodationStory() {
           className={styles.ambienceWindow}
           image={ambienceImage}
           label="A Nyota Springs suite in its natural woodland setting"
-          speed={0.25}
-          overscan={1.18}
           position="center 48%"
         />
         <div className={styles.ambienceShade} aria-hidden="true" />
@@ -283,8 +277,8 @@ export default function AccommodationStory() {
           </div>
 
           <div className={styles.inclusionsActions}>
-            <Link href="/rates-packages" className={styles.primaryCta}>View rates &amp; packages</Link>
-            <Link href="/plan-your-stay" className={styles.secondaryCta}>Plan your stay</Link>
+            <Link data-spring="" href="/rates-packages" className={styles.primaryCta}>View rates &amp; packages</Link>
+            <Link data-spring="" href="/plan-your-stay" className={styles.secondaryCta}>Plan your stay</Link>
           </div>
         </div>
       </section>
@@ -298,7 +292,7 @@ export default function AccommodationStory() {
             specific mobility requirements, share them with the reservations team before arrival so
             the stay can be planned appropriately.
           </p>
-          <a href="mailto:reservations@nyotasprings.com" className={styles.textLink}>
+          <a data-spring="" href="mailto:reservations@nyotasprings.com" className={styles.textLink}>
             Talk to reservations <Arrow />
           </a>
         </div>
@@ -310,8 +304,8 @@ export default function AccommodationStory() {
           <Ornament />
           <h2 id="accommodation-final-title">Choose your suite. Then let the Mara set the pace.</h2>
           <div className={styles.finalActions}>
-            <Link href="/plan-your-stay" className={styles.primaryCta}>Reserve your stay</Link>
-            <Link href="/rates-packages" className={styles.secondaryCta}>View 2026 / 2027 rates</Link>
+            <Link data-spring="" href="/plan-your-stay" className={styles.primaryCta}>Reserve your stay</Link>
+            <Link data-spring="" href="/rates-packages" className={styles.secondaryCta}>View 2026 / 2027 rates</Link>
           </div>
         </div>
       </section>

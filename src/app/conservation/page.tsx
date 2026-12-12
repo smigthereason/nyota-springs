@@ -1,8 +1,13 @@
 import heroFilms from "@/data/hero-films.json";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site-metadata";
 import { EditorialHero, Section, Stories, Cta } from "@/components/editorial/Editorial";
 import { media } from "@/data/media";
-export const metadata: Metadata = { title: "Conservation | Nyota Springs Maasai Mara", description: "Discover Nyota Springs' relationship with the Siana Springs, Maasai community and wildlife corridor." };
+export const metadata: Metadata = pageMetadata(
+  "/conservation",
+  "Conservation | Nyota Springs Maasai Mara",
+  "Discover Nyota Springs' relationship with the Siana Springs, Maasai community and wildlife corridor.",
+);
 export default function ConservationPage() { return <>
   <EditorialHero eyebrow="Conservation · Siana" title="Rooted in the Mara." summary="A stay that respects the land, its wildlife and the communities who call it home." film={heroFilms.conservation} />
   <Section eyebrow="Land and people" title="A landscape worth protecting."><Stories items={[

@@ -1,8 +1,13 @@
 import heroFilms from "@/data/hero-films.json";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site-metadata";
 import { EditorialHero, Section, Stories, Cards, Cta } from "@/components/editorial/Editorial";
 import { media } from "@/data/media";
-export const metadata: Metadata = { title: "Experiences | Nyota Springs Maasai Mara", description: "Explore game drives, bush breakfasts, guided walks, Maasai culture, sundowners and Nyota Nights in Siana." };
+export const metadata: Metadata = pageMetadata(
+  "/experiences",
+  "Experiences | Nyota Springs Maasai Mara",
+  "Explore game drives, bush breakfasts, guided walks, Maasai culture, sundowners and Nyota Nights in Siana.",
+);
 export default function ExperiencesPage() { return <>
   <EditorialHero eyebrow="Experiences · Maasai Mara" title="The Mara, at its own pace." summary="From the first light over the plains to evenings beside the river, discover the landscape with the people who know it best." film={heroFilms.experiences} />
   <Section eyebrow="Beyond the camp" title="Days shaped by discovery."><Stories items={[

@@ -1,38 +1,47 @@
 {
   "home": {
     "video": "/media-delivery/videos/main-area-preview-v1.mp4",
-    "poster": "/media-posters/main-area.webp"
+    "poster": "/media-posters/main-area.webp",
+    "mobileVideo": "/media-delivery/mobile/main-area-preview-v1-mobile.mp4"
   },
   "camp": {
     "video": "/media-delivery/videos/outside-tent-preview-v1.mp4",
-    "poster": "/media-posters/outside-lunch.webp"
+    "poster": "/media-posters/outside-lunch.webp",
+    "mobileVideo": "/media-delivery/mobile/outside-tent-preview-v1-mobile.mp4"
   },
   "accommodation": {
     "video": "/media-delivery/videos/executive-tent-preview-v1.mp4",
-    "poster": "/media-posters/executive-room.webp"
+    "poster": "/media-posters/executive-room.webp",
+    "mobileVideo": "/media-delivery/mobile/executive-tent-preview-v1-mobile.mp4"
   },
   "experiences": {
     "video": "/media-delivery/videos/safari-walk-preview-v1.mp4",
-    "poster": "/media-posters/bush-breakfast.webp"
+    "poster": "/media-posters/bush-breakfast.webp",
+    "mobileVideo": "/media-delivery/mobile/safari-walk-preview-v1-mobile.mp4"
   },
   "conservation": {
     "video": "/media-delivery/videos/safari-walk-preview-v1.mp4",
-    "poster": "/media-posters/bush-breakfast.webp"
+    "poster": "/media-posters/bush-breakfast.webp",
+    "mobileVideo": "/media-delivery/mobile/safari-walk-preview-v1-mobile.mp4"
   },
   "rates": {
     "video": "/media-delivery/videos/family-tent-1-preview-v1.mp4",
-    "poster": "/media-posters/family-tent-one.webp"
+    "poster": "/media-posters/family-tent-one.webp",
+    "mobileVideo": "/media-delivery/mobile/family-tent-1-preview-v1-mobile.mp4"
   },
   "journal": {
     "video": "/media-delivery/videos/bush-breakfast-preview-v1.mp4",
-    "poster": "/media-posters/bush-breakfast.webp"
+    "poster": "/media-posters/bush-breakfast.webp",
+    "mobileVideo": "/media-delivery/mobile/bush-breakfast-preview-v1-mobile.mp4"
   },
   "gallery": {
     "video": "/media-delivery/videos/main-area-preview-v1.mp4",
-    "poster": "/media-posters/main-area.webp"
+    "poster": "/media-posters/main-area.webp",
+    "mobileVideo": "/media-delivery/mobile/main-area-preview-v1-mobile.mp4"
   },
   "plan": {
     "video": "/media-delivery/videos/bridge-preview-v1.mp4",
-    "poster": "/media-posters/main-area.webp"
+    "poster": "/media-posters/main-area.webp",
+    "mobileVideo": "/media-delivery/mobile/bridge-preview-v1-mobile.mp4"
   }
 }

@@ -1,22 +1,31 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { clampScroll, easeScroll, nextScrollTarget, wheelDistance } from "@/data/weighted-scroll";
 
-/** Ease large mouse-wheel steps only. Preserve native touch, trackpad micro-scroll,
- * keyboard, nested scroll areas and browser zoom. Never intercept reduced motion. */
+/** Ease mouse-wheel AND precision trackpad input on every route. Keep native
+ * touch, keyboard, zoom, nested scrollers and reduced-motion navigation. */
 export default function WeightedScroll() {
+  const pathname = usePathname();
   useEffect(() => {
-    const eligible = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const eligible = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
     let target = 0;
-    const cancel = () => { if (frame) cancelAnimationFrame(frame); frame = 0; };
+    let position = 0;
+    let lastWritten = 0;
+    let previousTime = 0;
+    const cancel = () => { if (frame) cancelAnimationFrame(frame); frame = 0; previousTime = 0; };
     const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const animate = () => {
-      const current = window.scrollY;
-      target = Math.max(0, Math.min(target, maxScroll()));
-      const distance = target - current;
-      if (Math.abs(distance) < 1) { window.scrollTo({ top: target, behavior: "instant" }); frame = 0; return; }
-      window.scrollTo({ top: current + distance * 0.14, behavior: "instant" });
+    const animate = (time: number) => {
+      // An external scroll (anchor, scrollbar, browser restoration) wins.
+      if (Math.abs(window.scrollY - lastWritten) > 2) { cancel(); return; }
+      target = clampScroll(target, maxScroll());
+      position = easeScroll(clampScroll(position, maxScroll()), target, previousTime ? time - previousTime : 16.7);
+      previousTime = time;
+      window.scrollTo({ top: position, behavior: "instant" });
+      lastWritten = window.scrollY;
+      if (position === target) { frame = 0; previousTime = 0; return; }
       frame = requestAnimationFrame(animate);
     };
     const onWheel = (event: WheelEvent) => {
@@ -27,22 +36,30 @@ export default function WeightedScroll() {
         const style = getComputedStyle(node);
         if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 1) { cancel(); return; }
       }
-      // Small pixel deltas are usually precision trackpad gestures: keep them native.
-      if (event.deltaMode === 0 && Math.abs(event.deltaY) < 80) { cancel(); return; }
       if (getComputedStyle(document.body).overflowY === "hidden") { cancel(); return; }
-      const amount = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
-      const step = Math.max(-window.innerHeight * .8, Math.min(window.innerHeight * .8, amount * .78));
+      const current = window.scrollY;
+      const max = maxScroll();
+      if (!max) { cancel(); return; }
+      const step = wheelDistance(event.deltaY, event.deltaMode, window.innerHeight);
+      if (!frame) { position = current; lastWritten = current; target = current; }
+      // Reverse direction immediately rather than fighting a previous fling.
+      if (Math.sign(step) !== Math.sign(target - current)) target = current;
       event.preventDefault();
-      target = Math.max(0, Math.min(maxScroll(), (frame ? target : window.scrollY) + step));
+      target = nextScrollTarget(current, target, step, window.innerHeight, max);
       if (!frame) frame = requestAnimationFrame(animate);
     };
-    window.addEventListener("wheel", onWheel, { passive:false });
-    window.addEventListener("keydown", cancel);
-    window.addEventListener("pointerdown", cancel);
-    window.addEventListener("touchstart", cancel, { passive:true });
-    window.addEventListener("resize", cancel);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    const cancelEvents = ["keydown", "pointerdown", "touchstart", "resize", "hashchange", "popstate", "blur", "pagehide"] as const;
+    for (const event of cancelEvents) window.addEventListener(event, cancel, { passive: true });
+    document.addEventListener("visibilitychange", cancel);
     eligible.addEventListener("change", cancel);
-    return () => { cancel(); window.removeEventListener("wheel",onWheel); window.removeEventListener("keydown",cancel); window.removeEventListener("pointerdown",cancel); window.removeEventListener("touchstart",cancel); window.removeEventListener("resize",cancel); eligible.removeEventListener("change",cancel); };
-  }, []);
+    return () => {
+      cancel();
+      window.removeEventListener("wheel", onWheel);
+      for (const event of cancelEvents) window.removeEventListener(event, cancel);
+      document.removeEventListener("visibilitychange", cancel);
+      eligible.removeEventListener("change", cancel);
+    };
+  }, [pathname]);
   return null;
 }

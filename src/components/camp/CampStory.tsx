@@ -15,7 +15,7 @@ const species = ["Eland", "Giraffe", "Waterbuck", "Bushbuck", "Elephant · seaso
 
 function OriginalPhoto({ image, className, label }: { image: string | null; className: string; label: string }) {
   return image ? (
-    <PeekWindow className={className} image={image} label={label} speed={0.18} overscan={1.12} />
+    <PeekWindow className={className} image={image} label={label} />
   ) : (
     <div className={`${className} ${styles.photoPending}`}>
       <span>Nyota Springs · Field notes</span>
@@ -85,8 +85,6 @@ export default function CampStory() {
                 className={styles.landPhoto}
                 image={campIntroGallery.landscape.path}
                 label="People walking through open grassland and acacia trees"
-                speed={0.18}
-                overscan={1.12}
                 position="center 62%"
               />
               <figcaption><span>01 / The landscape</span><span>On foot in the Mara</span></figcaption>
@@ -96,8 +94,6 @@ export default function CampStory() {
                 className={styles.woodlandPhoto}
                 image={campIntroGallery.woodland.path}
                 label="A zebra grazing beside the woodland at Nyota Springs"
-                speed={0.18}
-                overscan={1.12}
                 position="center 58%"
               />
               <figcaption><span>02 / The woodland</span><span>Wildlife close to camp</span></figcaption>
@@ -144,8 +140,6 @@ export default function CampStory() {
               className={styles.wildlifeWide}
               image={wildlifeImage}
               label="Zebras grazing beside the suites at Nyota Springs"
-              speed={0.12}
-              overscan={1.08}
               position="center 55%"
             />
             <div className={styles.speciesPanel}>
@@ -170,7 +164,7 @@ export default function CampStory() {
 
       <section className={styles.immersiveSection} aria-label="The character of Nyota Springs">
         <div className={styles.storyFilmFrame}>
-          <HeroVideo film={heroFilms.home} className={styles.sectionVideo} />
+          <HeroVideo film={heroFilms.home} className={styles.sectionVideo} defer />
           <div className={styles.immersiveShade} aria-hidden="true" />
         </div>
         <div className={styles.immersiveCopy}>
@@ -186,8 +180,6 @@ export default function CampStory() {
             className={styles.diningWindow}
             image={diningImage}
             label="Outdoor dining at Nyota Springs"
-            speed={0.5}
-            overscan={1.56}
             position="center 50%"
           />
 
@@ -203,7 +195,7 @@ export default function CampStory() {
               Honey produced from bees among the camp&apos;s acacia and paperbark trees also finds its
               way into the kitchen.
             </p>
-            <Link href="/experiences" className={styles.textLink}>Explore experiences <span>↗</span></Link>
+            <Link data-spring="" href="/experiences" className={styles.textLink}>Explore experiences <span>↗</span></Link>
           </div>
         </div>
       </section>
@@ -221,15 +213,13 @@ export default function CampStory() {
               The wider team is drawn from surrounding communities — neighbours and stakeholders in
               the place, not people brought in from somewhere else.
             </p>
-            <Link href="/conservation" className={styles.textLink}>Our conservation story <span>↗</span></Link>
+            <Link data-spring="" href="/conservation" className={styles.textLink}>Our conservation story <span>↗</span></Link>
           </div>
 
           <PeekWindow
             className={styles.peopleWindow}
             image={peopleImage}
             label="The Nyota Springs team and surrounding community"
-            speed={0.52}
-            overscan={1.56}
             position="center 42%"
           />
         </div>
@@ -273,15 +263,15 @@ export default function CampStory() {
 
       <section className={styles.journeyCta}>
         <div className={styles.storyFilmFrame}>
-          <HeroVideo film={{ ...heroFilms.plan, poster: "/camp-gallery/bridge-poster.jpg" }} className={styles.sectionVideo} />
+          <HeroVideo film={{ ...heroFilms.plan, poster: "/camp-gallery/bridge-poster.jpg" }} className={styles.sectionVideo} defer />
           <div className={styles.journeyShade} aria-hidden="true" />
         </div>
         <div className={`${styles.wrap} ${styles.journeyContent}`}>
           <p>Siana · Maasai Mara</p>
           <h2>Begin your journey.</h2>
           <div className={styles.ctaActions}>
-            <Link href="/plan-your-stay" className={styles.primaryCta}>Plan your stay</Link>
-            <Link href="/accommodation" className={styles.secondaryCta}>Explore accommodation</Link>
+            <Link data-spring="" href="/plan-your-stay" className={styles.primaryCta}>Plan your stay</Link>
+            <Link data-spring="" href="/accommodation" className={styles.secondaryCta}>Explore accommodation</Link>
           </div>
         </div>
       </section>

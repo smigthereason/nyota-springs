@@ -31,9 +31,10 @@ test("all hero layout families use full viewport minimum height", () => {
   }
   assert.doesNotMatch(read("src/components/editorial/Editorial.module.css"), /min-height:\s*(?:34rem|clamp\(35rem)/);
 });
-test("background film uses muted inline looping with motion and visibility controls", () => {
+test("background film autoplays and loops, retries browser-suspended playback and preserves fallback", () => {
   const player = read("src/components/media/HeroVideo.tsx");
-  for (const feature of ["muted loop playsInline", "prefers-reduced-motion", "IntersectionObserver", "visibilitychange", "video.pause()", "onError={handleError}", "Pause film", "Play film", "poster={film.poster}"]) assert.ok(player.includes(feature), feature);
+  for (const feature of ["muted loop playsInline autoPlay", "IntersectionObserver", "visibilitychange", "video.play()", "onError={handleError}", "poster={film.poster}"]) assert.ok(player.includes(feature), feature);
+  assert.doesNotMatch(player, /Pause film|Play film|Retry film|<button|video\.pause\(|autoPlay=|localStorage|useFilmMotion/);
 });
 test("hero media pack contains all required nonempty files", () => {
   for (const film of Object.values(films)) {

@@ -18,7 +18,7 @@ test('all eleven accommodation photographs are local, original HD gallery bytes'
 test('arched window fills the clipped mask, with bounded parallax and no contain fit', () => {
   const detail = story.match(/<PeekWindow\s+className=\{styles\.roomDetailWindow\}[\s\S]*?\/>/)[0];
   assert.match(detail, /"--peek-fit": "cover"/);
-  assert.match(detail, /overscan=\{1\.12\}/);
+  assert.doesNotMatch(detail, /(?:speed|overscan)=/);
   assert.doesNotMatch(detail, /contain/);
   assert.match(css, /\.roomDetailWindow \{[^}]*aspect-ratio: 3 \/ 4;[^}]*overflow: hidden;[^}]*--peek-fit: cover/s);
 });

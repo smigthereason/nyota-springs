@@ -13,12 +13,12 @@ test('land windows have equal columns, matching ratios and no offset',()=>{
   assert.doesNotMatch(css,/\.woodlandPhoto\s*\{[^}]*aspect-ratio: 5 \/ 4/);
   assert.match(css,/\.landDetail \{ padding-bottom: 0; \}/);
 });
-test('wildlife banner uses HD gallery bytes and restrained overscan',()=>{
+test('wildlife banner uses HD gallery bytes and the shared window motion profile',()=>{
   const p=JSON.parse(read('src/data/camp-wildlife-gallery.json'));
   assert.equal(p.width,1920); assert.equal(p.height,1280);
   assert.equal(createHash('sha256').update(readFileSync('public'+p.path)).digest('hex'),p.sha256);
   assert.match(story,/wildlife: wildlifeGallery\.path/);
-  assert.match(story,/image=\{wildlifeImage\}[\s\S]*?overscan=\{1\.08\}/);
+  assert.doesNotMatch(story.match(/<PeekWindow[^>]*image=\{wildlifeImage\}[^>]*\/>/s)[0], /(?:speed|overscan)=/);
   assert.doesNotMatch(story,/media\.wildlife|NEXT_PUBLIC_NYOTA_CAMP_WILDLIFE_IMAGE/);
 });
 test('river and eagle use original asset slots, with honest missing-photo state',()=>{
