@@ -16,7 +16,11 @@ test('all eleven accommodation photographs are local, original HD gallery bytes'
   }
 });
 test('arched window fills the clipped mask, with bounded parallax and no contain fit', () => {
-  const detail = story.match(/<PeekWindow\s+className=\{styles\.roomDetailWindow\}[\s\S]*?\/>/)[0];
+  const detail = [...story.matchAll(/<PeekWindow\b[\s\S]*?\/>/g)]
+    .map(([markup]) => markup)
+    .find(markup => /className=\{styles\.roomDetailWindow\}/.test(markup));
+  assert.ok(detail, 'The arched suite detail window must exist');
+  assert.match(detail, /\bqualityAware\b/);
   assert.match(detail, /"--peek-fit": "cover"/);
   assert.doesNotMatch(detail, /(?:speed|overscan)=/);
   assert.doesNotMatch(detail, /contain/);

@@ -1,0 +1,12 @@
+{
+  "home": {
+    "video": "/media-delivery/videos/main-area-preview-v1.mp4",
+    "poster": "/media-posters/main-area.webp",
+    "mobileVideo": "/media-delivery/mobile/main-area-preview-v1-mobile.mp4"
+  },
+  "plan": {
+    "video": "/media-delivery/videos/bridge-preview-v1.mp4",
+    "poster": "/media-posters/main-area.webp",
+    "mobileVideo": "/media-delivery/mobile/bridge-preview-v1-mobile.mp4"
+  }
+}

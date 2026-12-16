@@ -22,6 +22,35 @@
 .policyGrid a { margin-top:.5rem; }
 .activityGrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .activityGrid h3 { font-size:1.8rem; }
+/* Keep each row of safari cards on a shared title, price, detail and CTA baseline. */
+.activityGrid > article {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1rem;
+  min-width:0;
+}
+.activityGrid > article > h3 { margin:0; line-height:1.15; }
+.activityGrid > article > p { margin:0; }
+.activityGrid > article > a { margin-top:auto; align-self:flex-start; }
+@media(min-width:651px) {
+  .activityGrid > article > h3 { min-height:2.3em; }
+  @supports (grid-template-rows:subgrid) {
+    .activityGrid > article {
+      display:grid;
+      grid-row:span 4;
+      grid-template-rows:subgrid;
+      row-gap:1rem;
+      align-items:start;
+      justify-items:start;
+    }
+    .activityGrid > article > h3 { min-height:0; }
+    .activityGrid > article > a { margin-top:0; align-self:end; }
+  }
+}
+@media(max-width:650px) {
+  .activityGrid > article > a { align-self:stretch; }
+}
 .rateDetails { border:1px solid #cdbba6; background:#fffaf2; }
 .rateDetails summary { padding:1.15rem 1.5rem; font-weight:700; cursor:pointer; }
 .tableScroll { overflow-x:auto; padding:0 1rem 1rem; }
