@@ -1,3 +1,4 @@
+import HeroInsignia from "@/components/media/HeroInsignia";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./Editorial.module.css";
@@ -6,9 +7,9 @@ import HeroVideo, { type HeroFilm } from "@/components/media/HeroVideo";
 
 export type Story = { title: string; text: string; image?: string; alt?: string; note?: string; night?: boolean };
 export function EditorialHero({ eyebrow, title, summary, film, children }: { eyebrow: string; title: string; summary: string; film: HeroFilm; children?: ReactNode }) {
-  return <section className={styles.hero} aria-labelledby="editorial-title">
+  return <section className={`${styles.hero} nyota-unified-hero nyota-editorial-hero`} aria-labelledby="editorial-title">
     <HeroVideo className={styles.heroImage} film={film} />
-    <div className={styles.heroContent}><span className={styles.star} aria-hidden="true">✦</span><p className={styles.kicker}>{eyebrow}</p><h1 id="editorial-title">{title}</h1><p>{summary}</p>{children}</div>
+    <div className={`${styles.heroContent} nyota-unified-copy`}><HeroInsignia /><p className={`${styles.kicker} nyota-hero-eyebrow`}>{eyebrow}</p><h1 id="editorial-title">{title}</h1><p>{summary}</p>{children}</div>
   </section>;
 }
 export function Section({ eyebrow, title, children, id }: { eyebrow?: string; title: string; children: ReactNode; id?: string }) {

@@ -41,9 +41,9 @@ test('species panel is a borderless semantic list and eagle feature is responsiv
 test('all three camp films use HD landscape sources; inline story films keep landscape frames',()=>{
   assert.match(hero,/heroFilms\.camp/); assert.match(story,/campStoryFilms\.home/); assert.match(story,/campStoryFilms\.plan/);
   for (const film of [films.camp, storyFilms.home, storyFilms.plan]) assert.ok(existsSync('public'+film.video));
-  assert.match(css,/\.heroFilmFrame \{[^}]*aspect-ratio: 16 \/ 9/s);
+  assert.match(css,/\.heroFilmFrame \{[^}]*inset: 0;[^}]*height: 100%;[^}]*aspect-ratio: auto;/s);
   assert.match(css,/\.storyFilmFrame \{[^}]*aspect-ratio: 16 \/ 9/s);
-  assert.match(css,/\.heroMedia video, \.sectionVideo video \{ object-fit: contain; \}/);
+  assert.match(css,/\.sectionVideo video \{ object-fit: contain; \}/);
   assert.match(css,/\.heroMedia video \{ object-fit: cover; object-position: center; \}/);
   assert.match(css,/\(orientation: portrait\)/); assert.match(css,/\.hero :global\(\.hero-booking\) \{ position: relative/);
   assert.doesNotMatch(story,/<video|media\.immersiveVideo|media\.journeyVideo/);

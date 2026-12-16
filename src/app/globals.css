@@ -1922,3 +1922,166 @@ html { scroll-behavior:smooth; }
 .stay-collection__link,
 .hero-booking__counter button { transition: none; }
 }
+
+
+/* V13 — Unified hero design */
+
+.nyota-unified-hero {
+  --hero-title-size: clamp(3.2rem, 5.7vw, 5.45rem);
+  --hero-copy-start: clamp(3rem, 11vh, 6rem);
+  --hero-insignia-width: clamp(9.6rem, 15vw, 13.6rem);
+  --hero-title-width: 48rem;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #f7f2e9;
+  box-sizing: border-box;
+}
+
+.nyota-unified-hero.nyota-editorial-hero {
+  display: block;
+  padding: 0;
+}
+
+.nyota-unified-hero .nyota-unified-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(calc(100% - 2.5rem), 62rem);
+  max-width: 62rem;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 0 2rem;
+  padding-top: calc(
+    var(--utility-height, 0px) +
+    var(--nav-height, 0px) +
+    var(--hero-copy-start)
+  );
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.nyota-unified-hero .hero__ornament {
+  display: block;
+  flex: none;
+  width: var(--hero-insignia-width);
+  height: auto;
+  margin: 0 auto 1rem;
+  fill: none;
+  stroke: rgba(255,255,255,.95);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nyota-unified-hero .hero__ornament-fill {
+  fill: rgba(255,255,255,.98);
+  stroke: none;
+}
+
+.nyota-unified-hero .nyota-hero-eyebrow {
+  display: block;
+  width: 100%;
+  min-height: 1.1rem;
+  margin: 0 0 .9rem;
+  padding: 0;
+  font-size: .72rem;
+  font-weight: 500;
+  line-height: 1.1rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+}
+
+.nyota-unified-hero .nyota-unified-copy > h1 {
+  width: 100%;
+  max-width: var(--hero-title-width);
+  margin: 0;
+  padding: 0;
+  color: #f7f2e9;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--hero-title-size);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  text-align: center;
+}
+
+.nyota-unified-hero .nyota-unified-copy > p:not(.nyota-hero-eyebrow) {
+  width: 100%;
+  max-width: 43rem;
+  margin: 1.65rem auto 0;
+  padding: 0;
+  font-size: clamp(.95rem, 1.1vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.75;
+  text-align: center;
+  color: rgba(255,255,255,.9);
+}
+
+@media (min-width: 901px) {
+  .nyota-unified-hero:not(.nyota-editorial-hero) {
+    padding-bottom: 12rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .nyota-unified-hero {
+    --hero-title-size: clamp(2.8rem, 8.5vw, 5rem);
+    --hero-copy-start: clamp(2.5rem, 8svh, 5rem);
+    --hero-insignia-width: 10rem;
+
+    padding-top: 0;
+  }
+
+  .nyota-unified-hero .nyota-unified-copy {
+    flex: 1 0 auto;
+    width: calc(100% - 2rem);
+    padding-top: calc(
+      var(--utility-height, 0px) +
+      var(--nav-height, 0px) +
+      var(--hero-copy-start)
+    );
+    padding-bottom: 2rem;
+  }
+
+  .nyota-unified-hero .nyota-unified-copy > h1 br {
+    display: none;
+  }
+
+  .nyota-unified-hero .nyota-unified-copy > p:not(.nyota-hero-eyebrow) {
+    font-size: .95rem;
+    line-height: 1.65;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nyota-unified-hero {
+    --hero-title-size: clamp(2.65rem, 10vw, 3.4rem);
+    --hero-copy-start: clamp(2rem, 7svh, 4rem);
+  }
+}
+
+/* V13.1 — Consistent hero CTA spacing */
+.nyota-editorial-hero .nyota-unified-copy > a,
+.nyota-editorial-hero .nyota-unified-copy > button {
+  margin-top: 1.5rem;
+}
+
+/* V13.1 — Consistent hero CTA spacing */
+.nyota-editorial-hero .nyota-unified-copy > a,
+.nyota-editorial-hero .nyota-unified-copy > button {
+  margin-top: 1.5rem;
+}
+
+/* V13.2 — Intentional hero title line breaks */
+.nyota-editorial-hero .nyota-unified-copy > h1 {
+  white-space: pre-line;
+}
