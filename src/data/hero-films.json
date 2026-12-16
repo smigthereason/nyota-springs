@@ -5,43 +5,43 @@
     "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
   },
   "camp": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-camp-elephant-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-camp-elephant-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-camp-elephant-preview-v1-mobile.mp4"
   },
   "accommodation": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-accommodation-woodland-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-accommodation-woodland-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-accommodation-woodland-preview-v1-mobile.mp4"
   },
   "experiences": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-experiences-leopard-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-experiences-leopard-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-experiences-leopard-preview-v1-mobile.mp4"
   },
   "conservation": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-conservation-green-fields-walk-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-conservation-green-fields-walk-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-conservation-green-fields-walk-preview-v1-mobile.mp4"
   },
   "rates": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-rates-zebras-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-rates-zebras-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-rates-zebras-preview-v1-mobile.mp4"
   },
   "journal": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-journal-lion-cubs-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-journal-lion-cubs-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-journal-lion-cubs-preview-v1-mobile.mp4"
   },
   "gallery": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-gallery-elephant-herd-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-gallery-elephant-herd-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-gallery-elephant-herd-preview-v1-mobile.mp4"
   },
   "plan": {
-    "video": "/media-delivery/videos/nyota-wildlife-preview-v1.mp4",
-    "poster": "/media-posters/nyota-wildlife-v1.webp",
-    "mobileVideo": "/media-delivery/mobile/nyota-wildlife-hd-preview-v1-mobile.mp4"
+    "video": "/media-delivery/videos/nyota-v14-plan-lion-pride-preview-v1.mp4",
+    "poster": "/media-posters/nyota-v14-plan-lion-pride-v1.webp",
+    "mobileVideo": "/media-delivery/mobile/nyota-v14-plan-lion-pride-preview-v1-mobile.mp4"
   }
 }

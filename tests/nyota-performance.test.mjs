@@ -11,7 +11,16 @@ test('inline Camp films are deferred, while hero films start immediately', () =>
   const camp = read('src/components/camp/CampStory.tsx');
   assert.equal((camp.match(/<HeroVideo\b[^>]*className=\{styles\.sectionVideo\} defer\s*\/>/g) || []).length, 2);
   for (const name of ['home/Hero','camp/CampHero','accommodation/AccommodationHero','editorial/Editorial']) {
-    assert.doesNotMatch(read(`src/components/${name}.tsx`), /<HeroVideo\b[^>]*\bdefer\b/);
+    const component = read(`src/components/${name}.tsx`);
+    const hero = name === 'editorial/Editorial'
+      ? component.slice(
+          component.indexOf('export function EditorialHero'),
+          component.indexOf('export function Section')
+        )
+      : component;
+
+    assert.match(hero, /<HeroVideo\b/);
+    assert.doesNotMatch(hero, /<HeroVideo\b[^>]*\bdefer\b/);
   }
   const player = read('src/components/media/HeroVideo.tsx');
   assert.match(player, /rootMargin: "300px 0px"/);
@@ -22,10 +31,10 @@ test('inline Camp films are deferred, while hero films start immediately', () =>
   assert.doesNotMatch(player, /video\.pause\(|localStorage|<button/);
 });
 
-test('wildlife hero and both Camp story mobile variants are present and smaller', () => {
+test('all nine hero and both Camp story mobile variants are present and smaller', () => {
   const activeFilms = [...Object.values(films), ...Object.values(storyFilms)];
   const unique = new Set(activeFilms.map(film => film.mobileVideo));
-  assert.equal(unique.size, 3);
+  assert.equal(unique.size, 11);
   for (const film of activeFilms) {
     assert.match(film.mobileVideo, /\/mobile\/.*-mobile\.mp4$/);
     const size = statSync('public'+film.mobileVideo).size;

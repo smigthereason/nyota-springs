@@ -17,12 +17,15 @@ const digests = {
   "mobileVideo": "d6a38c24977f73b9f7e03446c87ef5cce60e5c98c7f29ca2a56e36833c09defc"
 };
 
-test('all nine hero routes share the verified wildlife montage and matching poster', () => {
+test('all nine heroes have distinct media while Homepage keeps the verified montage', () => {
   assert.deepEqual(Object.keys(films).sort(), ['home','camp','accommodation','experiences','conservation','rates','journal','gallery','plan'].sort());
-  for (const [route, film] of Object.entries(films)) assert.deepEqual(film, expected, route);
+  assert.deepEqual(films.home, expected);
+  for (const key of ['video', 'poster', 'mobileVideo']) {
+    assert.equal(new Set(Object.values(films).map(film => film[key])).size, 9, key);
+  }
 });
 
-test('wildlife assets are the verified local files, with MP4 and WebP signatures', () => {
+test('Homepage wildlife assets retain verified bytes and MP4/WebP signatures', () => {
   for (const [key, path] of Object.entries(expected)) {
     const bytes = readFileSync('public'+path);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), digests[key], path);

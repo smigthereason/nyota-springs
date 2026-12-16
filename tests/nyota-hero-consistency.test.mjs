@@ -40,12 +40,9 @@ test("Camp hero uses the wildlife poster without an override", () => {
 
   assert.equal(Object.keys(films).length, 9);
 
-  for (const film of Object.values(films)) {
-    assert.equal(
-      film.poster,
-      "/media-posters/nyota-wildlife-v1.webp"
-    );
-  }
+  assert.equal(films.home.poster, "/media-posters/nyota-wildlife-v1.webp");
+  assert.equal(films.camp.poster, "/media-posters/nyota-v14-camp-elephant-v1.webp");
+  assert.equal(new Set(Object.values(films).map(film => film.poster)).size, 9);
 });
 
 test("shared insignia retains the Homepage geometry", () => {

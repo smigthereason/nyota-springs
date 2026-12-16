@@ -16,7 +16,9 @@ test('both replacement gallery photos retain exact HD bytes and shared window ef
   const gallery = JSON.parse(read('src/data/camp-intro-gallery.json'));
   assert.equal(Object.keys(gallery).length, 2);
   for (const [key, photo] of Object.entries(gallery)) {
-    assert.ok(intro.includes(`image={campIntroGallery.${key}.path}`));
+    assert.ok(intro.includes(key === 'woodland'
+      ? 'image={wildlifeStills.campWoodland.path}'
+      : `image={campIntroGallery.${key}.path}`));
     assert.match(photo.galleryUrl, /^https:\/\/gallery\.nyotasprings\.com\/media-delivery\/photos-hd\//);
     assert.equal(createHash('sha256').update(readFileSync('public'+photo.path)).digest('hex'), photo.sha256);
     assert.equal(photo.width,1920); assert.equal(photo.height,1280);

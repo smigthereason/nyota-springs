@@ -1,0 +1,42 @@
+{
+  "homeConservation": {
+    "path": "/wildlife-stills/nyota-v14-2-home-elephant.jpg",
+    "original": "20261126_065035.mp4",
+    "timestamp": 12.33,
+    "width": 3840,
+    "height": 2160,
+    "sha256": "ee8f7cac6c0d4eb5191f1328250583c806a3d31446a15eb4a274ba83e87570d1"
+  },
+  "homeSocial": {
+    "path": "/wildlife-stills/nyota-v14-2-home-leopard.jpg",
+    "original": "20260305_155248.mp4",
+    "timestamp": 16.14,
+    "width": 3840,
+    "height": 2160,
+    "sha256": "8fdd806757c998dffba5d7bb08a235e140607078e7e651ce5f5cae7e0eed1177"
+  },
+  "campWoodland": {
+    "path": "/wildlife-stills/nyota-v14-2-camp-woodland.jpg",
+    "original": "20261122_172127.mp4",
+    "timestamp": 1.31,
+    "width": 3840,
+    "height": 2160,
+    "sha256": "1289631f8733b6c67c48802a02c768e770169b3c10ba761195b8ec87d3f837db"
+  },
+  "campWildlife": {
+    "path": "/wildlife-stills/nyota-v14-2-camp-antelope.jpg",
+    "original": "20261126_065210.mp4",
+    "timestamp": 7.8,
+    "width": 3840,
+    "height": 2160,
+    "sha256": "a5167c99dd2b89fb5a81eb63072fbf5cb8ea54d68c4a6fe5bf83f06110d8ff1e"
+  },
+  "experiencesGameDrives": {
+    "path": "/wildlife-stills/nyota-v14-2-experiences-lion-pride.jpg",
+    "original": "20261126_075012.mp4",
+    "timestamp": 18.89,
+    "width": 3840,
+    "height": 2160,
+    "sha256": "567d40738a01fd2acd1f577f3cd011d5581ce4e7a409cfb5987c50fcc1a39392"
+  }
+}
