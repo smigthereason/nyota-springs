@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata(
   "Discover Nyota Springs' relationship with the Siana Springs, Maasai community and wildlife corridor.",
 );
 export default function ConservationPage() { return <>
-  <EditorialHero eyebrow="Conservation · Siana" title="Rooted in the Mara." summary="A stay that respects the land, its wildlife and the communities who call it home." film={heroFilms.conservation} />
+  <EditorialHero eyebrow="Conservation · Siana" title={"Rooted\nIn the Mara"} summary="A stay that respects the land, its wildlife and the communities who call it home." film={heroFilms.conservation} />
   <Section eyebrow="Land and people" title="A landscape worth protecting."><Stories items={[
     {title:"The natural springs",text:"The Siana Springs beside the property supply water to the camp and surrounding community. Nyota Springs was built near the springs rather than over them, to preserve the natural source.",image:media.river,alt:"River landscape at the camp"},
     {title:"Community at the centre",text:"Local Maasai guides and a team drawn from neighbouring communities share knowledge of the land. Nyota Springs states that part of each stay supports community initiatives in Siana.",image:media.people,alt:"Nyota Springs camp setting"},
