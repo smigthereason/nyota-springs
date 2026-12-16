@@ -1,3 +1,4 @@
+import wildlifeStills from "@/data/wildlife-stills-v14-2.json";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -120,9 +121,7 @@ export default function SocialFooter() {
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_2 || INSTAGRAM_URL,
     },
     {
-      image:
-        process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_IMAGE_3 ||
-        media.aboutSoft,
+      image: wildlifeStills.homeSocial.path,
       url: process.env.NEXT_PUBLIC_NYOTA_INSTAGRAM_POST_3 || INSTAGRAM_URL,
     },
     {

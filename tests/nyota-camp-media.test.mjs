@@ -18,7 +18,7 @@ test('wildlife banner uses HD gallery bytes and the shared window motion profile
   const p=JSON.parse(read('src/data/camp-wildlife-gallery.json'));
   assert.equal(p.width,1920); assert.equal(p.height,1280);
   assert.equal(createHash('sha256').update(readFileSync('public'+p.path)).digest('hex'),p.sha256);
-  assert.match(story,/wildlife: wildlifeGallery\.path/);
+  assert.match(story,/wildlife: wildlifeStills\.campWildlife\.path/);
   assert.doesNotMatch(story.match(/<PeekWindow[^>]*image=\{wildlifeImage\}[^>]*\/>/s)[0], /(?:speed|overscan)=/);
   assert.doesNotMatch(story,/media\.wildlife|NEXT_PUBLIC_NYOTA_CAMP_WILDLIFE_IMAGE/);
 });

@@ -20,6 +20,39 @@
 .story:nth-child(even) .storyPhoto,.story:nth-child(even) .nightArt { order:2; }
 .story:not(:has(.storyPhoto,.nightArt)) { grid-template-columns:1fr; max-width:48rem; }
 .storyPhoto,.card .storyPhoto { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#ddd0bd; }
+/* V14.3 — reveal the full original landscape still, without extra crop. */
+.story .fullFramePhoto {
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+}
+.story .fullFramePhoto > div {
+  top:0;
+  height:100%;
+  transform:none;
+  will-change:auto;
+}
+.story .fullFramePhoto > div > img { object-fit:contain; }
+@media(min-width:701px) {
+  .story:has(.fullFramePhoto) {
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  }
+}
+
+/* A normal story media cell containing the existing deferred film player. */
+.story .storyFilm {
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  isolation:isolate;
+}
+.storyFilm .storyFilmMedia {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.storyFilm .storyFilmMedia video { object-fit:cover; object-position:center; }
 .storyCopy { max-width:36rem; }
 .note { font-size:.79rem; letter-spacing:.04em; color:#76533f; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.25rem; }

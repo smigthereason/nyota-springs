@@ -5,7 +5,7 @@ import styles from "./Editorial.module.css";
 import PeekWindow from "@/components/home/PeekWindow";
 import HeroVideo, { type HeroFilm } from "@/components/media/HeroVideo";
 
-export type Story = { title: string; text: string; image?: string; alt?: string; note?: string; night?: boolean };
+export type Story = { title: string; text: string; image?: string; alt?: string; note?: string; night?: boolean; fullFrame?: boolean; film?: HeroFilm };
 export function EditorialHero({ eyebrow, title, summary, film, children }: { eyebrow: string; title: string; summary: string; film: HeroFilm; children?: ReactNode }) {
   return <section className={`${styles.hero} nyota-unified-hero nyota-editorial-hero`} aria-labelledby="editorial-title">
     <HeroVideo className={styles.heroImage} film={film} />
@@ -18,7 +18,7 @@ export function Section({ eyebrow, title, children, id }: { eyebrow?: string; ti
 }
 export function Stories({ items }: { items: Story[] }) {
   return <div className={styles.stories}>{items.map((item) => <article key={item.title} className={styles.story}>
-    {item.image ? <PeekWindow className={styles.storyPhoto} image={item.image} label={item.alt || item.title} /> : item.night ? <div className={styles.nightArt} aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><circle cx="220" cy="56" r="22" stroke="currentColor" strokeWidth="1"/><path d="M24 160 Q88 120 152 158 T296 146 M24 177 Q88 145 152 177 T296 165" stroke="currentColor" strokeWidth=".8"/><path d="M80 45v12m-6-6h12M142 82v8m-4-4h8M262 105v10m-5-5h10M172 27v8m-4-4h8M42 100v8m-4-4h8" stroke="currentColor" strokeLinecap="round"/></svg></div> : null}
+    {item.film ? <div className={`${styles.storyPhoto} ${styles.storyFilm}`} role="img" aria-label={item.alt || item.title}><HeroVideo film={item.film} className={styles.storyFilmMedia} defer /></div> : item.image ? <PeekWindow className={item.fullFrame ? `${styles.storyPhoto} ${styles.fullFramePhoto}` : styles.storyPhoto} image={item.image} label={item.alt || item.title} /> : item.night ? <div className={styles.nightArt} aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><circle cx="220" cy="56" r="22" stroke="currentColor" strokeWidth="1"/><path d="M24 160 Q88 120 152 158 T296 146 M24 177 Q88 145 152 177 T296 165" stroke="currentColor" strokeWidth=".8"/><path d="M80 45v12m-6-6h12M142 82v8m-4-4h8M262 105v10m-5-5h10M172 27v8m-4-4h8M42 100v8m-4-4h8" stroke="currentColor" strokeLinecap="round"/></svg></div> : null}
     <div className={styles.storyCopy}><h3>{item.title}</h3><p>{item.text}</p>{item.note && <p className={styles.note}>{item.note}</p>}</div>
   </article>)}</div>;
 }

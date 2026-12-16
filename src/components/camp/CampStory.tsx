@@ -1,10 +1,10 @@
+import wildlifeStills from "@/data/wildlife-stills-v14-2.json";
 import Link from "next/link";
 import PeekWindow from "@/components/home/PeekWindow";
 import styles from "./CampPage.module.css";
 
 import { media } from "@/data/media";
 import campIntroGallery from "@/data/camp-intro-gallery.json";
-import wildlifeGallery from "@/data/camp-wildlife-gallery.json";
 import campOriginalPhotos from "@/data/camp-original-photos.json";
 import HeroVideo from "@/components/media/HeroVideo";
 import campStoryFilms from "@/data/camp-story-films.json";
@@ -27,7 +27,7 @@ function OriginalPhoto({ image, className, label }: { image: string | null; clas
 
 const campImages = {
   river: originals.river,
-  wildlife: wildlifeGallery.path,
+  wildlife: wildlifeStills.campWildlife.path,
   eagle: originals.eagle,
   dining: media.dining,
   people: media.people,
@@ -92,8 +92,8 @@ export default function CampStory() {
             <figure className={styles.landDetail}>
               <PeekWindow
                 className={styles.woodlandPhoto}
-                image={campIntroGallery.woodland.path}
-                label="A zebra grazing beside the woodland at Nyota Springs"
+                image={wildlifeStills.campWoodland.path}
+                label="Wildlife grazing in green woodland"
                 position="center 58%"
               />
               <figcaption><span>02 / The woodland</span><span>Wildlife close to camp</span></figcaption>
@@ -139,7 +139,7 @@ export default function CampStory() {
             <PeekWindow
               className={styles.wildlifeWide}
               image={wildlifeImage}
-              label="Zebras grazing beside the suites at Nyota Springs"
+              label="Antelope in the Mara grassland"
               position="center 55%"
             />
             <div className={styles.speciesPanel}>

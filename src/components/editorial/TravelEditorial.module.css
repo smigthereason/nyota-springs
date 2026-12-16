@@ -61,6 +61,26 @@
 .journal { display:grid; gap:clamp(2rem,5vw,4rem); }
 .feature { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); background:#302820; color:#f7f2e9; align-items:center; }
 .featurePhoto { width:100%; height:100%; min-height:20rem; object-fit:cover; display:block; }
+/* V14.3 — the lead giraffe is a 2:3 portrait, not a landscape crop. */
+.feature.portraitFeature .featurePhoto {
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:2/3;
+  align-self:center;
+}
+.feature.portraitFeature .featurePhoto > div {
+  top:0;
+  height:100%;
+  transform:none;
+  will-change:auto;
+}
+.feature.portraitFeature .featurePhoto > div > img { object-fit:contain; }
+@media(min-width:651px) {
+  .feature.portraitFeature {
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  }
+}
 .feature .journalCopy { padding:clamp(1.5rem,4vw,3.5rem); }
 .feature .eyebrow { color:#e6a886; }
 .journalGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3.5rem); }

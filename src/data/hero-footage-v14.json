@@ -1,0 +1,258 @@
+[
+  {
+    "route": "camp",
+    "original": "20261126_064832.mp4",
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "start": 3,
+    "duration": 18,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-camp-elephant-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-camp-elephant-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-camp-elephant-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 3840,
+      "height": 2160,
+      "fps": 30,
+      "duration": 18.0,
+      "bytes": 22722294
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 18.0,
+      "bytes": 5206483
+    },
+    "sha256": {
+      "video": "d0210863d86a790598c7ac02dfb7d5c041ddada4b64816e6353e08ea61ca92b5",
+      "poster": "6dfe55ec96a0884abc8a6c1810b6396d223503ce949ba1627875e029ca8c1b94",
+      "mobileVideo": "559dfe92a6b48e898dfc82dfac337576bd7fc09a2f2a14a6506a732a11d4ed95"
+    }
+  },
+  {
+    "route": "accommodation",
+    "original": "20261122_172127.mp4",
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "start": 1,
+    "duration": 20,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-accommodation-woodland-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-accommodation-woodland-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-accommodation-woodland-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 3840,
+      "height": 2160,
+      "fps": 30,
+      "duration": 20.0,
+      "bytes": 24737069
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 20.0,
+      "bytes": 5703647
+    },
+    "sha256": {
+      "video": "4f811c78dd73247512940e522c1ab2daa205d660605f423cca3b12a603ab9ac3",
+      "poster": "f0ec48c5e822228c41856b1c0db102b2705067756dc6b7d9a59371b08c68e0d4",
+      "mobileVideo": "78880e3e06626fcefe6dc6d903c2277404ff74b9f38e8683842fbd924af05581"
+    }
+  },
+  {
+    "route": "experiences",
+    "original": "20260305_155248.mp4",
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "start": 1,
+    "duration": 17,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-experiences-leopard-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-experiences-leopard-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-experiences-leopard-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 3840,
+      "height": 2160,
+      "fps": 30,
+      "duration": 17.0,
+      "bytes": 21268760
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 17.0,
+      "bytes": 4859421
+    },
+    "sha256": {
+      "video": "8932edb3738dee09a901b9e36c415e66bb70e947449a36e6a02d38580dbf9ac4",
+      "poster": "0998cec522c33f22e75701f291940f9d367313ad99c7c56fad1fbd97cfdbec2b",
+      "mobileVideo": "6c168609d33c10debf10d950ab2e29ac5071470008871a235d8e5d2913dfe85c"
+    }
+  },
+  {
+    "route": "conservation",
+    "original": "20260325_174644.mp4",
+    "sourceWidth": 1280,
+    "sourceHeight": 720,
+    "start": 0.5,
+    "duration": 12.5,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-conservation-green-fields-walk-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-conservation-green-fields-walk-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-conservation-green-fields-walk-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration": 12.466667,
+      "bytes": 4619820
+    },
+    "mobile": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration": 12.466667,
+      "bytes": 2178072
+    },
+    "sha256": {
+      "video": "12c5acfb8ac9e26b3ea9a273b894befa36539e3470be9b2444b62bddeba00eeb",
+      "poster": "a4dd65d7ff37d8ce7fdc8774d2b8f3faa0dc0b6b2b71e0aa7768c661fcbee683",
+      "mobileVideo": "e2724c28be32ac46bd30338b2cefd7765f1df7bb9da3599eec0e4a5f903b5305"
+    }
+  },
+  {
+    "route": "rates",
+    "original": "20261126_065210.mp4",
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "start": 22,
+    "duration": 13,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-rates-zebras-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-rates-zebras-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-rates-zebras-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 3840,
+      "height": 2160,
+      "fps": 30,
+      "duration": 13.0,
+      "bytes": 16481690
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 13.0,
+      "bytes": 3746990
+    },
+    "sha256": {
+      "video": "e0e31a591dcadd520fea227a4b7e4d1cb29cd947b619da37c5ae3286b20ac212",
+      "poster": "67778da4bcbd030b41f55f927fc96f9ca5186351c1184967b2aeeb4d542deb6e",
+      "mobileVideo": "2cb412484f85674e8c72bfb99d517c2b785f51da6858acfbb699a681742f9bad"
+    }
+  },
+  {
+    "route": "journal",
+    "original": "20261213_165026.mp4",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "start": 2,
+    "duration": 20,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-journal-lion-cubs-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-journal-lion-cubs-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-journal-lion-cubs-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 20.0,
+      "bytes": 11973919
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 20.0,
+      "bytes": 5839047
+    },
+    "sha256": {
+      "video": "476509ae105adf0733c71f154caed4408d4425354bc162d08551916844bd1cb4",
+      "poster": "f958e96d072bab88afa99db2f009ab2378405faa9df706d75d8703d6b500411e",
+      "mobileVideo": "b6229d6c55f59a346cab23d25e100de7bf125a548c610e835f63839e8355d84b"
+    }
+  },
+  {
+    "route": "gallery",
+    "original": "MVI_6920.MP4",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "start": 3,
+    "duration": 20,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-gallery-elephant-herd-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-gallery-elephant-herd-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-gallery-elephant-herd-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "duration": 20.0,
+      "bytes": 11986229
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "duration": 20.0,
+      "bytes": 5806944
+    },
+    "sha256": {
+      "video": "8e7924a37bf349e79d07a744f3faa1319764bcd85c9cc5918de924afd1927fe5",
+      "poster": "85e02d0630fa5fcf505ca55a36b6839cb7e6a13a62016c48cc214d2125f01c5e",
+      "mobileVideo": "aec7f9cbdceb18909a90b2d9ce5b7e59ed0d52d449a24a67ccf6928007537f37"
+    }
+  },
+  {
+    "route": "plan",
+    "original": "20261126_075012.mp4",
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "start": 2,
+    "duration": 20,
+    "film": {
+      "video": "/media-delivery/videos/nyota-v14-plan-lion-pride-preview-v1.mp4",
+      "poster": "/media-posters/nyota-v14-plan-lion-pride-v1.webp",
+      "mobileVideo": "/media-delivery/mobile/nyota-v14-plan-lion-pride-preview-v1-mobile.mp4"
+    },
+    "desktop": {
+      "width": 3840,
+      "height": 2160,
+      "fps": 30,
+      "duration": 20.0,
+      "bytes": 25248139
+    },
+    "mobile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 20.0,
+      "bytes": 5806641
+    },
+    "sha256": {
+      "video": "81cba7d3dae5a28724418af16306bf91937e2751119b84b75f202ebc2d2684c5",
+      "poster": "07e077f6445c72f6d03e7ba6d6522f6be0fd690d62af23b6bba6c6d58ebe93ae",
+      "mobileVideo": "3ee4cecaa9e39718e58064fcbc3b51e4189693b9dd3b904153f5b9045c542d90"
+    }
+  }
+]
