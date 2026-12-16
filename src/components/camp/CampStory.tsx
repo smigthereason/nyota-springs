@@ -7,7 +7,7 @@ import campIntroGallery from "@/data/camp-intro-gallery.json";
 import wildlifeGallery from "@/data/camp-wildlife-gallery.json";
 import campOriginalPhotos from "@/data/camp-original-photos.json";
 import HeroVideo from "@/components/media/HeroVideo";
-import heroFilms from "@/data/hero-films.json";
+import campStoryFilms from "@/data/camp-story-films.json";
 
 // Only use a verified original photograph here, never a deck or an unrelated bird.
 const originals: Record<"river" | "eagle", string | null> = campOriginalPhotos;
@@ -164,7 +164,7 @@ export default function CampStory() {
 
       <section className={styles.immersiveSection} aria-label="The character of Nyota Springs">
         <div className={styles.storyFilmFrame}>
-          <HeroVideo film={heroFilms.home} className={styles.sectionVideo} defer />
+          <HeroVideo film={campStoryFilms.home} className={styles.sectionVideo} defer />
           <div className={styles.immersiveShade} aria-hidden="true" />
         </div>
         <div className={styles.immersiveCopy}>
@@ -195,7 +195,7 @@ export default function CampStory() {
               Honey produced from bees among the camp&apos;s acacia and paperbark trees also finds its
               way into the kitchen.
             </p>
-            <Link data-spring="" href="/experiences" className={styles.textLink}>Explore experiences <span>↗</span></Link>
+            <Link data-spring="" href="/experiences" className={styles.textLink}>Explore experiences</Link>
           </div>
         </div>
       </section>
@@ -213,7 +213,7 @@ export default function CampStory() {
               The wider team is drawn from surrounding communities — neighbours and stakeholders in
               the place, not people brought in from somewhere else.
             </p>
-            <Link data-spring="" href="/conservation" className={styles.textLink}>Our conservation story <span>↗</span></Link>
+            <Link data-spring="" href="/conservation" className={styles.textLink}>Our conservation story</Link>
           </div>
 
           <PeekWindow
@@ -263,7 +263,7 @@ export default function CampStory() {
 
       <section className={styles.journeyCta}>
         <div className={styles.storyFilmFrame}>
-          <HeroVideo film={{ ...heroFilms.plan, poster: "/camp-gallery/bridge-poster.jpg" }} className={styles.sectionVideo} defer />
+          <HeroVideo film={{ ...campStoryFilms.plan, poster: "/camp-gallery/bridge-poster.jpg" }} className={styles.sectionVideo} defer />
           <div className={styles.journeyShade} aria-hidden="true" />
         </div>
         <div className={`${styles.wrap} ${styles.journeyContent}`}>

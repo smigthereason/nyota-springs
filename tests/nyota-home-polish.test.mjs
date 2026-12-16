@@ -12,7 +12,7 @@ test('native date inputs retain required/min/change handling and always-visible 
   assert.match(panel,/hero-booking__calendar/);assert.match(panel,/validStay\(checkIn, checkOut, today\)/);
   assert.match(css,/\.hero-booking__date-shell:focus-within/);
 });
-test('welcome has separate location, SVG arrow, centered intro and CTA',()=>{
+test('welcome has separate location, centered intro and arrow-free CTA',()=>{
   assert.match(home('AboutSection'),/Springs<span className="about-metroluxe__location">Maasai Mara/);
   assert.doesNotMatch(home('AboutSection'),/↗/);
   assert.match(css,/\.about-metroluxe__intro \{ display:block; text-align:center/);

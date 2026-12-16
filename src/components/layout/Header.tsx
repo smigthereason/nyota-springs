@@ -101,6 +101,7 @@ export default function Header() {
               width={740}
               height={156}
               priority
+              unoptimized
             />
           </Link>
 

@@ -20,10 +20,6 @@ function Ornament() {
   );
 }
 
-function Arrow() {
-  return <svg className={styles.arrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" /></svg>;
-}
-
 type Room = {
   id: string;
   number: string;
@@ -162,18 +158,18 @@ export default function AccommodationStory() {
                   </dl>
 
                   <Link data-spring="" href={`/plan-your-stay?suite=${encodeURIComponent(room.title)}#enquiry`} className={styles.textLink}>
-                    Enquire about this suite <Arrow />
+                    Enquire about this suite
                   </Link>
                 </div>
 
                 <div className={styles.roomVisuals}>
-                  <PeekWindow
+                  <PeekWindow qualityAware
                     className={styles.roomMainWindow}
                     image={room.landscapeImage}
                     label={`${room.title} at Nyota Springs`}
                     position={room.primaryPosition}
                   />
-                  <PeekWindow
+                  <PeekWindow qualityAware
                     className={styles.roomDetailWindow}
                     image={room.portraitImage}
                     label={`${room.title} detail at Nyota Springs`}
@@ -196,7 +192,7 @@ export default function AccommodationStory() {
 
           <div className={styles.stayModesGrid}>
             <article>
-              <PeekWindow className={styles.modePhoto} image={accommodationImages.fullExperience.path} label="Outdoor dining at Nyota Springs" />
+              <PeekWindow qualityAware className={styles.modePhoto} image={accommodationImages.fullExperience.path} label="Outdoor dining at Nyota Springs" />
               <div className={styles.modeCopy}>
                 <span>01 · Full board</span>
                 <h3>The Full Experience</h3>
@@ -205,11 +201,11 @@ export default function AccommodationStory() {
                   riverside restaurant, plus afternoon tea, campfire nibbles, filtered water and hot
                   beverages.
                 </p>
-                <Link data-spring="" className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[0])}#enquiry`}>Enquire about full board <Arrow /></Link>
+                <Link data-spring="" className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[0])}#enquiry`}>Enquire about full board</Link>
               </div>
             </article>
             <article>
-              <PeekWindow className={styles.modePhoto} image={accommodationImages.privateRetreat.path} label="Private suite lounge at Nyota Springs" />
+              <PeekWindow qualityAware className={styles.modePhoto} image={accommodationImages.privateRetreat.path} label="Private suite lounge at Nyota Springs" />
               <div className={styles.modeCopy}>
                 <span>02 · Private stay</span>
                 <h3>The Private Retreat</h3>
@@ -217,7 +213,7 @@ export default function AccommodationStory() {
                   An in-suite kitchenette with a private chef available on request and an in-room bar
                   stocked on arrival. Bar drinks are charged separately.
                 </p>
-                <Link data-spring="" className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[1])}#enquiry`}>Enquire about a private retreat <Arrow /></Link>
+                <Link data-spring="" className={styles.textLink} href={`/plan-your-stay?mode=${encodeURIComponent(stayOptions[1])}#enquiry`}>Enquire about a private retreat</Link>
               </div>
             </article>
           </div>
@@ -225,7 +221,7 @@ export default function AccommodationStory() {
       </section>
 
       <section className={styles.ambience} aria-labelledby="accommodation-ambience-title">
-        <PeekWindow
+        <PeekWindow qualityAware
           className={styles.ambienceWindow}
           image={ambienceImage}
           label="A Nyota Springs suite in its natural woodland setting"
@@ -293,7 +289,7 @@ export default function AccommodationStory() {
             the stay can be planned appropriately.
           </p>
           <a data-spring="" href="mailto:reservations@nyotasprings.com" className={styles.textLink}>
-            Talk to reservations <Arrow />
+            Talk to reservations
           </a>
         </div>
       </section>

@@ -1,4 +1,5 @@
 // Source: Nyota Springs STO Rates 2026/2027, supplied PDF, pages 1–2.
+// Game-drive rates and minimum guests reflect the client revision of 16 December 2026.
 // Values are reference rates only; never auto-confirm retail rates or calculate a booking total.
 export const seasons = ["Peak", "Shoulder", "Low"] as const;
 export const residencyOptions = ["Resident (KES)", "Non-resident (USD)"] as const;
@@ -11,7 +12,7 @@ export const suiteRates = [
   { suite:"Superior Family Suite", occupancy:"Up to 4 guests", kes:[35000,28000,20000], usd:[400,365,300], features:"Two bedrooms · living room · private deck", imageKey:"family" },
 ] as const;
 export const activities = [
-  {name:"Full-day game drive",usd:100,min:"2 guests"}, {name:"Half-day game drive",usd:70,min:"2 guests"},
+  {name:"Full-day game drive",usd:80,min:"3 guests"}, {name:"Half-day game drive",usd:60,min:"3 guests"},
   {name:"Bush breakfast",usd:40,min:"2 guests"}, {name:"Bush dinner",usd:25,min:"2 guests"},
   {name:"Nature walk",usd:25,min:"Not stated"}, {name:"Sundowner setup",usd:20,min:"2 guests"},
 ] as const;

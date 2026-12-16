@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { CSSProperties } from "react";
 import styles from "./PeekWindow.module.css";
-import { WINDOW_OVERSCAN, windowDistance, windowShift, easeWindowShift, centeredWindowShift } from "@/data/window-motion";
+import { WINDOW_OVERSCAN, windowDistance, windowShift, easeWindowShift, centeredWindowShift, resolutionAwareOverscan } from "@/data/window-motion";
 import photoManifest from "@/data/responsive-photos.json";
 
 type Photo = { width: number; height: number; variants: { width: number; src: string }[] };
@@ -17,8 +18,8 @@ function photoFor(image?: string) {
   return photos[key];
 }
 
-type PeekWindowProps = { image?: string; className: string; label: string; position?: string; style?: CSSProperties; prefetch?: boolean };
-type Entry = { frameElement: HTMLDivElement; imageElement: HTMLDivElement; onNear: (width: number, height: number) => void; currentShift: number; targetShift: number; distance: number; limit: number; lastWritten: number; fresh: boolean };
+type PeekWindowProps = { image?: string; className: string; label: string; position?: string; style?: CSSProperties; prefetch?: boolean; qualityAware?: boolean };
+type Entry = { frameElement: HTMLDivElement; imageElement: HTMLDivElement; qualityPhoto?: Pick<Photo, "width" | "height">; onNear: (width: number, height: number) => void; currentShift: number; targetShift: number; distance: number; limit: number; lastWritten: number; fresh: boolean };
 
 // One observer, one scroll listener and one animation frame for the entire page.
 // Read every active window before writing any transforms to avoid layout thrashing.
@@ -43,7 +44,20 @@ function createWindowScheduler() {
     if (dirty) {
       const height = viewport?.height ?? window.innerHeight;
       const offset = viewport?.offsetTop ?? 0;
-      // Geometry reads are batched, and only run after actual viewport/size changes.
+      // Measure the opted-in windows before changing any layer geometry.
+      // Only write the height when the pixel budget actually changes.
+      const adjustments: { entry: Entry; height: string }[] = [];
+      for (const entry of active) {
+        const photo = entry.qualityPhoto;
+        if (!photo) continue;
+        const ratio = resolutionAwareOverscan(entry.frameElement.clientWidth, entry.frameElement.clientHeight, photo.width, photo.height, window.devicePixelRatio);
+        const height = `${ratio * 100}%`;
+        if (entry.imageElement.style.getPropertyValue("--peek-height") !== height) adjustments.push({ entry, height });
+      }
+      for (const { entry, height } of adjustments) {
+        entry.imageElement.style.setProperty("--peek-height", height);
+      }
+      // Read the resulting geometry before writing the scroll transforms.
       for (const entry of active) {
         const { frameElement, imageElement } = entry;
         const rect = frameElement.getBoundingClientRect();
@@ -122,16 +136,21 @@ function createWindowScheduler() {
 }
 let scheduler: ReturnType<typeof createWindowScheduler> | undefined;
 
-export default function PeekWindow({ image, className, label, position = "center center", style, prefetch = false }: PeekWindowProps) {
+export default function PeekWindow({ image, className, label, position = "center center", style, prefetch = false, qualityAware = false }: PeekWindowProps) {
   const windowRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const photo = photoFor(image);
+  // Enable the pixel budget on the Homepage, The Camp, Experiences, Conservation, Journal and Gallery; other routes remain opt-in.
+  const pathname = usePathname();
+  const routeQuality = pathname === "/" || pathname === "/the-camp" || pathname === "/experiences" || pathname === "/conservation" || pathname === "/journal" || pathname === "/gallery";
+  const [loadedDimensions, setLoadedDimensions] = useState<{ image?: string; width: number; height: number } | null>(null);
   const [sizes, setSizes] = useState<string | null>(null);
   useEffect(() => {
     const frameElement = windowRef.current, imageElement = imageRef.current;
     if (!frameElement || !imageElement) return;
     let previousSize = "";
     const entry: Entry = {
+      qualityPhoto: qualityAware ? photo : undefined,
       frameElement, imageElement, currentShift: 0, targetShift: 0, distance: 0, limit: 0, lastWritten: NaN, fresh: true,
       onNear(width, height) {
         if (!width || !height) return;
@@ -141,10 +160,16 @@ export default function PeekWindow({ image, className, label, position = "center
         if (next !== previousSize) { previousSize = next; setSizes(next); }
       },
     };
+    // Legacy and externally configured route images may not be in the manifest.
+    // A plain img (no srcset) reports its decoded intrinsic dimensions on load.
+    if (routeQuality) {
+      entry.qualityPhoto = photo ?? (loadedDimensions?.image === image ? loadedDimensions ?? undefined : undefined);
+      if (!entry.qualityPhoto) imageElement.style.setProperty("--peek-height", "100%");
+    }
     const manager = scheduler ??= createWindowScheduler();
     manager.add(entry);
     return () => { if (!manager.remove(entry)) { manager.destroy(); if (scheduler === manager) scheduler = undefined; } };
-  }, [photo]);
+  }, [photo, qualityAware, routeQuality, image, loadedDimensions]);
 
   // The carousel prefetches both groups when the rail approaches, so the infinite
   // loop never has to wait for each horizontally clipped card to enter view.
@@ -162,14 +187,20 @@ export default function PeekWindow({ image, className, label, position = "center
     return () => observer?.disconnect();
   }, [prefetch, photo]);
 
-  const imageStyle = { "--peek-height": `${WINDOW_OVERSCAN * 100}%` } as CSSProperties;
-  const srcSet = photo?.variants.map(variant => `${variant.src} ${variant.width}w`).join(", ");
-  // Use a known local derivative as the fallback for archived images, never a guessed URL.
-  const src = photo ? photo.variants[photo.variants.length - 1].src : image;
+  const imageStyle = { "--peek-height": (qualityAware || routeQuality) ? "100%" : `${WINDOW_OVERSCAN * 100}%` } as CSSProperties;
+  // Quality restoration: serve the exact approved source, not a recompressed
+  // responsive derivative. Keep archived WordPress paths local when indexed.
+  const src = photo && image?.startsWith("https://nyotasprings.com/wp-content/uploads/")
+    ? image.slice("https://nyotasprings.com".length) : image;
   return (
     <div ref={windowRef} className={`${className} ${styles.window}`} role="img" aria-label={label} style={style}>
       <div ref={imageRef} className={styles.image} style={imageStyle} aria-hidden="true">
-        {src && sizes && <img srcSet={srcSet} sizes={srcSet ? sizes : undefined} src={src} alt="" loading={prefetch ? "eager" : "lazy"} decoding="async" style={{ objectPosition: position }} />}
+        {src && sizes && <img src={src} alt="" loading={prefetch ? "eager" : "lazy"} decoding="async" onLoad={({ currentTarget }) => {
+          if (!routeQuality || photo || !currentTarget.naturalWidth || !currentTarget.naturalHeight) return;
+          const width = currentTarget.naturalWidth, height = currentTarget.naturalHeight;
+          setLoadedDimensions(previous => previous && previous.image === image && previous.width === width && previous.height === height
+            ? previous : { image, width, height });
+        }} style={{ objectPosition: position }} />}
         {src && <noscript><img src={src} alt="" loading="lazy" style={{ objectPosition: position }} /></noscript>}
       </div>
     </div>

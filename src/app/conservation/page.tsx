@@ -14,6 +14,6 @@ export default function ConservationPage() { return <>
     {title:"The natural springs",text:"The Siana Springs beside the property supply water to the camp and surrounding community. Nyota Springs was built near the springs rather than over them, to preserve the natural source.",image:media.river,alt:"River landscape at the camp"},
     {title:"Community at the centre",text:"Local Maasai guides and a team drawn from neighbouring communities share knowledge of the land. Nyota Springs states that part of each stay supports community initiatives in Siana.",image:media.people,alt:"Nyota Springs camp setting"},
     {title:"A living wildlife corridor",text:"Eland, giraffe, waterbuck and bushbuck visit the 100-acre property; elephants move along the adjacent corridor in the dry season. Martial eagles nest and hunt in the area, and the river sustains a rich variety of birdlife.",image:media.wildlife,alt:"Wildlife at Nyota Springs"},
-    {title:"From the land to the kitchen",text:"Bees in the acacia and paperbark woodland produce honey used in the camp kitchen. The Olmeirui River and native vegetation shape the character of the property.",image:media.land,alt:"Nyota Springs landscape"},
+    {title:"From the land to the kitchen",text:"Bees in the acacia and paperbark woodland produce honey used in the camp kitchen. The Olmeirui River and native vegetation shape the character of the property.",image:"/conservation-gallery/IMG_4431.jpg",alt:"A prepared dining table in the Nyota Springs restaurant"},
   ]} /></Section><Cta />
 </>; }

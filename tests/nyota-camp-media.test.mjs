@@ -7,6 +7,7 @@ const story = read('src/components/camp/CampStory.tsx');
 const css = read('src/components/camp/CampPage.module.css');
 const hero = read('src/components/camp/CampHero.tsx');
 const films = JSON.parse(read('src/data/hero-films.json'));
+const storyFilms = JSON.parse(read('src/data/camp-story-films.json'));
 test('land windows have equal columns, matching ratios and no offset',()=>{
   assert.match(css,/\.landPhotography\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/s);
   assert.match(css,/\.landPhoto, \.woodlandPhoto\s*\{[^}]*aspect-ratio: 3 \/ 2/s);
@@ -38,8 +39,8 @@ test('species panel is a borderless semantic list and eagle feature is responsiv
   assert.match(css,/\.residentFeature \{ grid-template-columns: minmax\(0, 1fr\); \}/);
 });
 test('all three camp films use HD landscape sources; inline story films keep landscape frames',()=>{
-  assert.match(hero,/heroFilms\.camp/); assert.match(story,/heroFilms\.home/); assert.match(story,/heroFilms\.plan/);
-  for (const key of ['camp','home','plan']) assert.ok(existsSync('public'+films[key].video));
+  assert.match(hero,/heroFilms\.camp/); assert.match(story,/campStoryFilms\.home/); assert.match(story,/campStoryFilms\.plan/);
+  for (const film of [films.camp, storyFilms.home, storyFilms.plan]) assert.ok(existsSync('public'+film.video));
   assert.match(css,/\.heroFilmFrame \{[^}]*aspect-ratio: 16 \/ 9/s);
   assert.match(css,/\.storyFilmFrame \{[^}]*aspect-ratio: 16 \/ 9/s);
   assert.match(css,/\.heroMedia video, \.sectionVideo video \{ object-fit: contain; \}/);

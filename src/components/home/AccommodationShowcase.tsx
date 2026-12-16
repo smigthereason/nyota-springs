@@ -243,7 +243,7 @@ export default function AccommodationShowcase() {
                 <h3>{card.title}</h3>
                 <p>{card.summary}</p>
                 <div className="stay-collection__facts">{card.details.slice(0,2).map(detail => <span key={detail.label}>{detail.icon}{detail.label}</span>)}</div>
-                <Link data-spring="" href={card.href} className="stay-collection__link">Explore suite <span aria-hidden="true">→</span></Link>
+                <Link data-spring="" href={card.href} className="stay-collection__link">Explore suite</Link>
               </div>
             </article>
           ))}

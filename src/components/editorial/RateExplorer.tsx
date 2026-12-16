@@ -22,7 +22,7 @@ export default function RateExplorer() {
       <PeekWindow className={styles.ratePhoto} image={curated[rate.imageKey].path} label={`${rate.suite} at Nyota Springs`} />
       <div className={styles.rateCopy}><p className={styles.eyebrow}>{rate.occupancy}</p><h3>{rate.suite}</h3><p>{rate.features}</p>
       <p className={styles.price}>{currency} {(resident===0?rate.kes[season]:rate.usd[season]).toLocaleString("en-US")}</p><p className={styles.priceUnit}>Per person / night · full board</p>
-      <Link data-spring="" className={base.button} href={rateEnquiry(rate.suite,rate.occupancy,seasons[season],residencyOptions[resident])}>Request a quote <span aria-hidden="true">→</span></Link></div>
+      <Link data-spring="" className={base.button} href={rateEnquiry(rate.suite,rate.occupancy,seasons[season],residencyOptions[resident])}>Request a quote</Link></div>
     </article>)}</div>
     <details className={styles.rateDetails}><summary>Compare all published seasonal rates</summary>
       <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Seasonal rates comparison"><table><caption>Full board · per person per night · {currency}</caption><thead><tr><th scope="col">Suite / occupancy</th>{seasons.map(s=><th key={s} scope="col">{s}</th>)}</tr></thead><tbody>{suiteRates.map(r=><tr key={r.suite+r.occupancy}><th scope="row">{r.suite}<small>{r.occupancy}</small></th>{(resident===0?r.kes:r.usd).map((p,i)=><td key={i}>{currency} {p.toLocaleString("en-US")}</td>)}</tr>)}</tbody></table></div>

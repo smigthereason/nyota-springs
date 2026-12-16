@@ -4,6 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const read = path => readFileSync(path, 'utf8');
 const films = JSON.parse(read('src/data/hero-films.json'));
+const storyFilms = JSON.parse(read('src/data/camp-story-films.json'));
 const photos = JSON.parse(read('src/data/responsive-photos.json'));
 
 test('inline Camp films are deferred, while hero films start immediately', () => {
@@ -21,10 +22,11 @@ test('inline Camp films are deferred, while hero films start immediately', () =>
   assert.doesNotMatch(player, /video\.pause\(|localStorage|<button/);
 });
 
-test('all seven mobile video variants are present and smaller; originals retained', () => {
-  const unique = new Set(Object.values(films).map(film => film.mobileVideo));
-  assert.equal(unique.size, 7);
-  for (const film of Object.values(films)) {
+test('wildlife hero and both Camp story mobile variants are present and smaller', () => {
+  const activeFilms = [...Object.values(films), ...Object.values(storyFilms)];
+  const unique = new Set(activeFilms.map(film => film.mobileVideo));
+  assert.equal(unique.size, 3);
+  for (const film of activeFilms) {
     assert.match(film.mobileVideo, /\/mobile\/.*-mobile\.mp4$/);
     const size = statSync('public'+film.mobileVideo).size;
     assert.ok(size > 0 && size < statSync('public'+film.video).size * .8);
@@ -32,7 +34,7 @@ test('all seven mobile video variants are present and smaller; originals retaine
   }
 });
 
-test('responsive delivery retains every indexed original byte-for-byte and does not upscale', () => {
+test('stored responsive variants retain every indexed original byte-for-byte and do not upscale', () => {
   assert.ok(Object.keys(photos).length >= 38);
   for (const [source, photo] of Object.entries(photos)) {
     const original = readFileSync('public'+source);
@@ -52,14 +54,18 @@ test('responsive delivery retains every indexed original byte-for-byte and does 
   }
 });
 
-test('photo windows share one scheduler, avoid offscreen work and keep cover-aware responsive sizes', () => {
+test('photo windows share one scheduler, avoid offscreen work and serve exact source photographs', () => {
   const source = read('src/components/home/PeekWindow.tsx');
   assert.equal((source.match(/window\.addEventListener\("scroll"/g)||[]).length, 1);
   assert.match(source, /let scheduler: ReturnType<typeof createWindowScheduler>/);
   assert.match(source, /if \(document\.hidden \|\| !active\.size\)/);
   assert.match(source, /active\.delete\(entry\)/);
   assert.match(source, /height \* photo\.width \/ photo\.height/);
-  assert.match(source, /srcSet=\{srcSet\}/);
+  assert.doesNotMatch(source, /srcSet=|photo\.variants/);
+  assert.match(source, /const src = photo && image\?\.startsWith\("https:\/\/nyotasprings\.com\/wp-content\/uploads\/"\)/);
+  assert.match(source, /\? image\.slice\("https:\/\/nyotasprings\.com"\.length\) : image/);
+  assert.match(source, /src=\{src\}/);
+  assert.match(source, /loading=\{prefetch \? "eager" : "lazy"\}/);
   assert.match(source, /src && sizes && <img/);
   assert.match(source, /<noscript>/);
   assert.match(read('src/components/home/PeekWindow.module.css'), /data-peek-active="true".*will-change: transform/);

@@ -9,7 +9,17 @@ const curated=JSON.parse(readFileSync('src/data/gallery-curated.json','utf8'));
 test('all 30 resident and non-resident rate cells match the supplied STO sheet',()=>{
   assert.deepEqual(suiteRates.map(r=>r.kes),[[35000,30000,24000],[30000,27000,20000],[40000,35000,28000],[42000,35000,30000],[35000,28000,20000]]);
   assert.deepEqual(suiteRates.map(r=>r.usd),[[480,390,300],[450,350,270],[500,425,350],[520,435,370],[400,365,300]]);
-  assert.equal(seasonDates.length,3);assert.deepEqual(activities.map(a=>a.usd),[100,70,40,25,25,20]);
+  assert.equal(seasonDates.length,3);
+});
+test('activity rates reflect the client revision while other extras remain unchanged',()=>{
+  assert.deepEqual(activities,[
+    {name:"Full-day game drive",usd:80,min:"3 guests"},
+    {name:"Half-day game drive",usd:60,min:"3 guests"},
+    {name:"Bush breakfast",usd:40,min:"2 guests"},
+    {name:"Bush dinner",usd:25,min:"2 guests"},
+    {name:"Nature walk",usd:25,min:"Not stated"},
+    {name:"Sundowner setup",usd:20,min:"2 guests"},
+  ]);
 });
 test('all 30 quote selections encode the corresponding suite, occupancy, season and residency',()=>{
   for(const rate of suiteRates)for(const season of seasons)for(const residency of residencyOptions){
