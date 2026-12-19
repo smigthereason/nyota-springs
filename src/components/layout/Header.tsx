@@ -97,12 +97,14 @@ export default function Header() {
           <Link href="/" className="site-header__brand" aria-label="Nyota Springs home">
             <Image
               src="/brand/nyota-logo-cream.png"
+              data-nyota-main-logo="true"
               alt="Nyota Springs, Maasai Mara"
               width={740}
               height={156}
               priority
               unoptimized
             />
+              <span className="nyota-logo-subtitle" aria-hidden="true">MAASAI MARA</span>
           </Link>
 
           <div className="site-header__actions">

@@ -2085,3 +2085,42 @@ html { scroll-behavior:smooth; }
 .nyota-editorial-hero .nyota-unified-copy > h1 {
   white-space: pre-line;
 }
+
+
+/* V15.2: Main navbar logo enlargement */
+[data-nyota-main-logo="true"] {
+  scale: 1.2;
+  transform-origin: center;
+}
+
+
+/* V15.3: Main logo subtitle legibility */
+.site-header__brand {
+  position: relative;
+}
+
+[data-nyota-main-logo="true"] {
+  clip-path: inset(0 0 10.256% 0);
+}
+
+.nyota-logo-subtitle {
+  position: absolute;
+  left: 50.162%;
+  top: 97.692%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--nyota-cream, #f3e9d6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .nyota-logo-subtitle {
+    font-size: 10px;
+  }
+}

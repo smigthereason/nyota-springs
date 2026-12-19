@@ -25,7 +25,7 @@ test('suite cards use shared photo windows and warm earth surfaces',()=>{
 test('daytime gallery photos preserve exact hashes; night uses genuine configured photo or illustration',()=>{
   const gallery=JSON.parse(read('src/data/home-gallery.json'));
   for(const photo of Object.values(gallery)) { assert.match(photo.galleryUrl,/^https:\/\/gallery\.nyotasprings\.com\//); assert.equal(createHash('sha256').update(readFileSync('public'+photo.path)).digest('hex'),photo.sha256); }
-  assert.match(home('DiscoverSections'),/image:homeGallery\.guidedWalk\.path/);assert.doesNotMatch(home('DiscoverSections'),/image:media\.land/);assert.match(home('DiscoverSections'),/NEXT_PUBLIC_NYOTA_NIGHTS_IMAGE/);
+  assert.match(home('DiscoverSections'),/image:homeGallery\.guidedWalk\.path/);assert.doesNotMatch(home('DiscoverSections'),/image:media\.land/);assert.match(home('DiscoverSections'),/\/experience-gallery\/nyota-nights-v1\.jpg/);
   assert.match(read('src/components/editorial/Editorial.tsx'),/styles\.nightArt/);
 });
 test('shared photo windows cover editorial, journal, rates, gallery and social imagery',()=>{
